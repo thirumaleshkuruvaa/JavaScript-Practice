@@ -1,0 +1,24 @@
+[
+    {
+        "id": 1,
+        "brand": "Samsung",
+        "model": "S21",
+        "image": "../public/images/samsung.jpg",
+        "price": 45000
+    },
+    {
+        "id": 2,
+        "brand": "Apple",
+        "model": "iPhone 14",
+        "image": "../public/images/iphone.jpg",
+        "price": 75000
+    },
+    
+    {
+        "id": 3,
+        "brand": "Motorola",
+        "model": "9 Pro",
+        "image":"../public/images/moto.jpg",
+        "price": 50000
+    }
+]

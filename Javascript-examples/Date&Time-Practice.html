@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      var now = new Date("2025-11-28 23:03:40.1");
+      document.write(`
+       ${now.getFullYear()}<br>
+       ${now.getMonth()}<br>
+       ${now.getDay()}<br>
+       ${now.getHours()}<br>
+       ${now.getMinutes()}<br>
+       ${now.getSeconds()}<br>
+       ${now.getMilliseconds()}<br>
+       ${now.getTime()}<br>
+      `);
+
+      document.write(now.toLocaleTimeString() + "<br>");
+      document.write(now.toLocaleDateString() + "<br>");
+      document.write(now.toLocaleString() + "<br>");
+    </script>
+  </body>
+</html>

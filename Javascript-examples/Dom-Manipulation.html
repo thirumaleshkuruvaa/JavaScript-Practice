@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Normal DropDown</h2>
+    <label>Select a Language:</label>
+    <select>
+      <option value="">--Select--</option>
+      <option value="Java">Java</option>
+      <option value="Python">Python</option>
+      <option value="JavaScript">JavaScript</option>
+    </select>
+    <br /><br />
+
+    <div id="imageContainer"></div>
+
+    <br /><br />
+
+    <h2>DOM Manipulation DropDown</h2>
+
+    <script>
+      // Parent select element
+      var parent = document.createElement("select");
+
+      // Create option elements
+      var child1 = document.createElement("option");
+      var child2 = document.createElement("option");
+      var child3 = document.createElement("option");
+      var child4 = document.createElement("option");
+      var child5 = document.createElement("option");
+
+      // Add text to options
+      child1.innerText = "--Select Language--";
+      child2.textContent = "HTML";
+      child3.text = "CSS";
+      child4.innerText = "<JavaScript>";
+      child5.innerHTML = "<React>";
+
+      // Append options to the select
+      parent.appendChild(child1);
+      parent.appendChild(child2);
+      parent.appendChild(child3);
+      parent.appendChild(child4);
+      parent.appendChild(child5);
+
+      // **Insert new option before <JavaScript>**
+      var newChild1 = document.createElement("option");
+      newChild1.innerText = "Bootstrap";
+      parent.insertBefore(newChild1, child4); // child4 = <JavaScript>
+
+      // Create new option
+      var newChild2 = document.createElement("option");
+      newChild2.text = "Tailwind";
+
+      // Replace child2 (CSS) with newChild
+      parent.replaceChild(newChild2, child3);
+
+      // Add select to document
+      document.body.appendChild(parent);
+
+      // Removing parent entirely
+      //parent.remove();
+
+      //Removing  a specific Child3 from parent
+      //parent.removeChild(child3);
+
+      // removes  by using Index 3rd option (0,1,2...)
+      // parent.remove(2);
+
+      //  Create and append image correctly
+      var image = document.createElement("img");
+      image.src = "../public/images/iphone.jpg";
+      image.width = 200;
+      image.alt = "iPhone";
+      image.style.boxShadow = "5px 5px 10px green";
+      console.log(image.style);
+      // Append to a div container or body
+      document.getElementById("imageContainer").appendChild(image);
+
+      // or  document.body.appendChild(image);
+      image.addEventListener("click", function () {
+        alert("You clicked the image!");
+      });
+    </script>
+  </body>
+</html>

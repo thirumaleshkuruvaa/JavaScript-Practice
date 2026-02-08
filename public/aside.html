@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Aside Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+    }
+
+    main {
+      flex: 3;
+      padding: 20px;
+    }
+
+    aside {
+      flex: 1;
+      background-color: #f3f3f3;
+      padding: 20px;
+      border-right: 1px solid #ddd;
+    }
+
+    aside h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    aside ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    aside li {
+      margin-bottom: 8px;
+    }
+
+    aside li a {
+      text-decoration: none;
+      color: #007185;
+    }
+
+    aside li a:hover {
+      text-decoration: underline;
+    }
+
+    .product {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 15px;
+      background-color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Aside = Filters (like Amazon left sidebar) -->
+  <aside>
+    <h3>Filter by Category</h3>
+    <ul>
+      <li><a href="#">Electronics</a></li>
+      <li><a href="#">Mobiles</a></li>
+      <li><a href="#">Laptops</a></li>
+      <li><a href="#">Clothing</a></li>
+      <li><a href="#">Shoes</a></li>
+    </ul>
+
+    <h3>Filter by Price</h3>
+    <ul>
+      <li><a href="#">Under ₹1,000</a></li>
+      <li><a href="#">₹1,000 – ₹5,000</a></li>
+      <li><a href="#">₹5,000 – ₹10,000</a></li>
+      <li><a href="#">Above ₹10,000</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <h2>Amazon Products</h2>
+
+    <div class="product">
+      <h3>iPhone 15 Pro</h3>
+      <p>Latest Apple iPhone with A17 chip.</p>
+      <p><strong>₹1,20,000</strong></p>
+    </div>
+
+    <div class="product">
+      <h3>Noise Smartwatch</h3>
+      <p>Fitness tracking and calling features.</p>
+      <p><strong>₹2,499</strong></p>
+    </div>
+
+  </main>
+
+</body>
+</html>

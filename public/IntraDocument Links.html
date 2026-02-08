@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links</title>
+    <style>
+        /* Header styles */
+        header{
+            background-color: orange; /* background color */
+            color: white;             /* text color */
+            text-align: center;       /* center the text */
+            padding: 10px;            /* padding around text */
+            font-size: 30px;          /* font size */
+            font-weight: bold;        /* bold text */
+            font-family: Arial, Helvetica, sans-serif; /* font family */
+        }
+
+        /* Section styles */
+        section{
+            display: flex;  /* arrange children side by side */
+            gap: 20px;      /* space between children */
+            padding: 20px;  /* padding inside section */
+        }
+
+        /* Main content area */
+        main {
+            height: 400px;  /* fixed height */
+            overflow: auto; /* scroll if content overflows */
+        }
+
+        /* Navigation list styles */
+        ul{
+            list-style-type: none; /* remove bullets */
+            margin-left: 30px;
+            padding: 0;
+        }
+
+        /* Navigation items */
+        li{
+            width: 100px;
+            background-color: greenyellow;
+            color: white;
+            padding: 2px;
+            font-size: 20px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        /* Anchor links */
+        a{
+            text-decoration: none; /* remove underline */
+        }
+    </style>
+</head>
+<body>
+    <!-- Header section -->
+    <header>
+        Shopper
+    </header>
+
+    <!-- Main section containing nav and main content -->
+    <section>
+
+        <!-- Navigation Menu -->
+        <nav> 
+
+            <!-- Navigation list with images -->
+            <ul> 
+<!--
+    Home menu item
+    <li> 
+        <a href="#home"> 
+            <img src="images/Generative-AI-Online-Training-NareshIT_1.png" 
+                 alt="Home" 
+                 width="50" height="50"> 
+            Home 
+        </a>
+    </li>
+
+    Women Fashion menu item
+    <li> 
+        <a href="#women"> 
+            <img src="images/women-fashion.jpg" 
+                 alt="Women Fashion" 
+                 width="50" height="50"> 
+            Women Fashion 
+        </a>
+    </li>
+
+    Men's Fashion menu item
+    <li> 
+        <a href="#men"> 
+            <img src="images/mens-fashion.jpg" 
+                 alt="Men's Fashion" 
+                 width="50" height="50"> 
+            Men's Fashion 
+        </a>
+    </li>
+
+    Kids Fashion menu item
+    <li> 
+        <a href="#kid"> 
+            <img src="images/kids-fashion.jpg" 
+                 alt="Kids Fashion" 
+                 width="50" height="50"> 
+            Kids Fashion 
+        </a>
+    </li>
+-->
+
+            <!-- Optional: second text-only menu -->
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#women">Women Fashion</a></li>
+                <li><a href="#men">Men's Fashion</a></li>
+                <li><a href="#kid">Kids Fashion</a></li>
+            </ul>
+
+        </nav>
+
+        <!-- Main content area -->
+        <main>
+
+            <!-- Home section -->
+            <h1 id="home">Home</h1>
+            <p>
+                Link is clickable text, picture or graphic that 
+                <a href="#rishab">Rishab Pant</a> 
+                navigates the user from one location to another. Links are often called "Hyperlinks" in a webpage.
+            </p>
+            <p>Another paragraph for Home section...</p>
+
+            <!-- Women Fashion section -->
+            <h1 id="women">Women Fashion</h1>
+            <img src="images/Generative-AI-Online-Training-NareshIT_1.png" width="200" height="300">
+            <a href="#home">Back to top</a>
+            <p>Some content about Women Fashion...</p>
+
+            <!-- Internal Link Target for Rishab Pant -->
+            <figure id="rishab">
+                <img src="images/rishabpant.png" width="200" height="300">
+                <figcaption>Rishab Pant</figcaption>
+            </figure>
+            <p>Extra text for Women Fashion...</p>
+
+            <!-- Men's Fashion section -->
+            <h1 id="men">Men's Fashion</h1>
+            <img src="images/automation.png" width="200" height="300">
+            <a href="#home">Back to top</a>
+            <p>Some content about Men's Fashion...</p>
+
+            <!-- Kids Fashion section -->
+            <h1 id="kid">Kids Fashion</h1>
+            <img src="images/Java.png" width="200" height="300">
+            <a href="#home">Back to top</a>
+            <p>Some content about Kids Fashion...</p>
+
+        </main>
+
+    </section> 
+
+</body>
+</html>

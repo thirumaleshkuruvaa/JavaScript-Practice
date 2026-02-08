@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <script>
+        let Age = parseInt(prompt("enter the Age"));
+        let msg = `Hello! You will be ${Age + 1} next year.`;
+        document.write(msg + "<br><br>");
+
+        function VerifyMobile() {
+            var mobile = document.getElementById("txtMobile").value;
+            var mobileError = document.getElementById("mobileError");
+
+            if (mobile == "") {
+                mobileError.innerHTML = "Mobile Required".bold().italics().fontcolor("red");
+            } else {
+                mobileError.innerHTML = "Mobile Verified".italics().bold().fontcolor("green");
+            }
+        }
+
+        function ChangeCase() {
+            var username = document.getElementById("txtUserName").value;
+            document.getElementById("txtUserName").value = username.toUpperCase();
+        }
+
+        function verifyName(){
+            var username = document.getElementById("txtName").value;
+            var userError = document.getElementById("userError");
+
+            if (username.length < 3) {
+                userError.innerHTML = "Name must be at least 3 characters long".bold().italics().fontcolor("red");
+            } else {
+                userError.innerHTML = "Name looks good".bold().italics().fontcolor("green");
+            }
+        }
+
+        function verifyChar(){
+            var username = document.getElementById("txtUserName").value;
+            var userNameError = document.getElementById("userNameError");
+
+            if (username.charAt(0) == "a") {
+                userNameError.innerHTML = " ";
+            } else {
+                userNameError.innerHTML = "UserName mut be starts with a character only".bold().italics().fontcolor("green");
+            }
+        }
+        function verifyEmail(){
+            var email=document.getElementById("txtEmail").value;
+            var emailError=document.getElementById("emailError");
+            if(email.indexOf("@")==-1){
+                emailError.innerHTML="Invalid Email please include @".fontcolor('red');
+
+            }
+            else{
+                emailError.innerHTML="";
+            }
+        }
+
+        var a ="Welcome to Javascript";
+        document.write(`slice:${a.slice(7)}<br>`);
+        document.write(`substr:${a.substr(7)}<br>`);
+        document.write(`substring:${a.substring(7,0)}<br>`);
+
+    </script>
+</head>
+<body>
+    <dl>
+        <dt>User Name</dt>
+        <dd><input type="text" onblur="verifyChar()" onkeyup="ChangeCase()" placeholder="UserName in Block Letters" id="txtUserName"></dd>
+        <dd id="userNameError"></dd>
+
+        <!--onkeyup → while typing-->
+        <!--onblur triggers when the user leaves the input field.-->
+        <!--User clicks inside text box
+
+Types something
+
+Clicks outside / moves to another field
+
+onblur runs-->
+        <dt>First Name</dt>
+        <dd><input type="text" onkeyup="verifyName()" id="txtName"></dd>
+        <dd id="userError"></dd>
+
+        <dt>Your Email</dt>
+        <dd><input type="text" id="txtEmail" onblur="verifyEmail()"></dd>
+        <dd id="emailError"></dd>
+
+        <!--onblur → after typing-->
+        <!--onkeyup triggers every time the user releases a key.-->
+        <!--Press key → keydown
+
+Hold key
+
+Release key → keyup → event fires-->
+        <dt>Enter Mobile</dt>
+        <dd><input type="text" id="txtMobile" onblur="VerifyMobile()"></dd>
+        <dd id="mobileError"></dd>
+    </dl>
+</body>
+</html>

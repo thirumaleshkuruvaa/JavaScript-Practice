@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <script>
+      var userName = prompt("Enter your Name");
+      var role = prompt("Enter Your Role", "Customer|Admin|Manager");
+      var productname = prompt("Enter New Name for Product");
+
+      class Product {
+        _productName;
+
+        get ProductName() {
+          return this._productName;
+        }
+
+        set ProductName(newName) {
+          if (role.toLowerCase() === "admin") {
+            this._productName = newName;
+          } else {
+            document.write(
+              `Unauthorized: Hello ${userName}, your role ${role} is not authorised to set product name`
+            );
+          }
+        }
+      }
+
+      let obj = new Product();
+      obj.ProductName = productname;
+
+      if (obj.ProductName) {
+        document.write(`<br>Product Name: ${obj.ProductName}`);
+      }
+    </script>
+  </head>
+
+  <body></body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data List</title>
+    <style>
+        dt{
+
+            font-weight: bold;
+            background-color: gray;
+            color: white;
+            padding: 5px;
+            margin-bottom: 5px;
+            position: sticky;
+
+        }
+        dl{
+            display: grid;
+            grid-gap: 5px;
+            grid-template-columns: 6fr 6fr;
+        }
+        dd{
+            background-color: lightgray;
+            margin-bottom: 5px;
+            padding: 5px;
+        }
+  .options{
+    columns: 2;
+   
+  }
+  .options li{
+    margin-right: 50px;
+  }
+  /*Scrool Bar */
+  ol{
+    border: 1px solid gray;
+    width: 100px;
+    height: 60px;
+    overflow: auto;
+    list-style-type: none;
+  }
+          
+    
+/* General list styling */
+    ol {
+      margin: 10px 0;
+      padding-left: 25px; /* control indentation */
+      font-family: Arial, sans-serif;
+    }
+
+    /* Top-level list (Roman numerals) */
+    ol[type="I"] {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* Second-level list (numbers) */
+    ol[type="1"] {
+      font-size: 18px;
+      font-weight: normal;
+      color: darkblue;
+    }
+
+    /* Third-level list (alphabets) */
+    ol[type="a"] {
+      font-size: 16px;
+      font-style: italic;
+      color: rgb(19, 142, 37);
+    }
+    /* List items spacing */
+    li {
+      margin: 5px 0;
+    }
+  
+    </style>
+</head>
+<body>
+    
+
+<ol type="1">
+<li>Question________________?
+<ol type="a" class="options">
+<li>Option-1</li>
+<li>Option-2</li>
+<li>Option-3</li>
+<li>Option-4</li>
+
+
+
+</ol>
+
+</li>
+
+</ol>
+
+   <!--<ol type="1" start="589"> -->
+    <!--<ol type="A" start ="6">-->
+      <!-- <ol type="1" start="9" reversed>--> 
+
+        <ol type="1">
+
+        <li> HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Bootstrap</li>
+    </ol>
+
+
+<ol type="I">
+    <li>HTML
+        <ol type="1">
+            <li>Normal Elements
+                <ol type="a">
+                    <li>Bold</li>
+                    <li>Italic</li>
+                </ol>
+            </li>
+        </ol>
+    </li>
+
+    <li>Void Elements
+        <ol type="1">
+            <li>Selectors</li>
+            <li>Units</li>
+        </ol>
+    </li>
+
+    <li>CSS
+        <ol type="1">
+            <li>Selectors
+                <ol type="a">
+                    <li>Class Selector</li>
+                    <li>ID Selector</li>
+                    <li>Element Selector</li>
+                </ol>
+            </li>
+            <li>Colors</li>
+            <li>Box Model</li>
+            <li>Positioning</li>
+        </ol>
+    </li>
+</ol>
+
+
+
+
+    <dl>
+        <dt>HTML</dt>
+        <dd>It is a markup language</dd>
+        <dt>CSS</dt>
+        <dd>It defines styles</dd>
+        <dt>JavaScpript</dt>
+        <dd>It manipulates DOM</dd>
+        </dl>
+    
+</body>
+</html>

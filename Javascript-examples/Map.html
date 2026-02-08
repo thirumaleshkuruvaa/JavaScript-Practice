@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      var topics = new Map();
+      topics.set("html", "Hyper Text Markup Language");
+      topics.set("courses", ["frontend", "backend", "fullstack"]);
+      document.write(topics.get("html") + "<br>");
+
+      document.write(topics.get("courses")[0] + "<br>");
+      document.write(topics.get("courses") + "<br>");
+      for (var item of topics.entries()) {
+        document.write(item + "<br>");
+      }
+      document.write(` Total number of keys:${topics.size}<br>`);
+
+      topics.delete("html");
+      topics.clear();
+      document.write(` Is html key available: ${topics.has("courses")}<br>`);
+    </script>
+  </head>
+  <body></body>
+</html>

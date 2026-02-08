@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      var m = new Map();
+      m.set("1", "thiru");
+      m.set(2, "shiva");
+      m.set(3, "vamshi");
+      m.set(4, "bhaskar");
+      m.set(5, "mahesh");
+
+      document.write(m.get("") + "<br>");
+      for (let key of m.keys()) {
+        document.write(`Keys: ${key} <br>`);
+      }
+
+      for (let key of m.values()) {
+        document.write(`Values: ${key} <br>`);
+      }
+
+      for (let key of m.entries()) {
+        document.write(`Keys&Values: ${key} <br>`);
+      }
+
+      document.write(`Delete 5th Key:${m.delete(5)}<br>`);
+      document.write(` Is 5th Key Available:${m.has(5)} <br>`);
+      document.write(`Size Of the Map:${m.size} <br>`);
+      document.write(`Delete All Keys: ${m.clear()}<br>`);
+    </script>
+  </head>
+  <body></body>
+</html>

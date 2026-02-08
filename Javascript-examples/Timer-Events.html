@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+
+    <script>
+      // functions for printing 1,2,3
+      function f1() {
+        document.getElementById("output").innerHTML = "1";
+      }
+      function f2() {
+        document.getElementById("output").innerHTML = "2";
+      }
+      function f3() {
+        document.getElementById("output").innerHTML = "3";
+      }
+
+      var a, b, c;
+
+      function bodyload() {
+        a = setTimeout(f1, 2000);
+        b = setTimeout(f2, 4000);
+        c = setTimeout(f3, 6000);
+
+        // Hide on start
+        document.getElementById("loadingContainer").style.display = "none";
+        document.getElementById("imageContainer").style.display = "none";
+      }
+
+      function CancelClick() {
+        clearTimeout(a);
+      }
+
+      var Count = 0;
+
+      function Loading() {
+        Count++;
+
+        document.getElementById("status").innerHTML = `${Count}% Completed`;
+
+        if (Count >= 100) {
+          clearInterval(loaderId);
+          document.getElementById("loadingContainer").style.display = "none";
+          document.getElementById("imageContainer").style.display = "block";
+        }
+      }
+
+      var loaderId;
+
+      function LoadImageClick() {
+        Count = 0;
+        document.getElementById("btnContainer").style.display = "none";
+        document.getElementById("loadingContainer").style.display = "block";
+
+        loaderId = setInterval(Loading, 50);
+      }
+    </script>
+  </head>
+
+  <body
+    onload="bodyload()"
+    class="container-fluid d-flex justify-content-center align-items-center vh-100"
+  >
+    <button onclick="CancelClick()" class="btn btn-danger mb-3">
+      Cancel f1
+    </button>
+
+    <div>
+      <div id="btnContainer">
+        <button class="btn btn-primary" onclick="LoadImageClick()">
+          Load Image
+        </button>
+      </div>
+
+      <div id="loadingContainer" class="text-center">
+        <div class="spinner-border text-success"></div>
+        <div id="status" class="mt-2"></div>
+      </div>
+
+      <div id="imageContainer">
+        <img src="../public/images/Java.png" width="300" height="200" />
+      </div>
+    </div>
+
+    <p id="output" align="center"></p>
+  </body>
+</html>

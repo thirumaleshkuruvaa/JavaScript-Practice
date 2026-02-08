@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Shopping</title>
+
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../public/images/amazon-icon.png">
+
+    <link rel="stylesheet" href="../src/styles/amazon-webpage-styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand-title">AmazonShopping</div>
+    <nav>
+      <span>Home</span>
+      <span>Shop</span>
+      <span>Pages</span>
+      <span>Catalog</span>
+      <span>Blog</span>
+      <span>Docs</span>
+    </nav>
+    <div class="shortcut-buttons">
+      <span class="bi bi-search" aria-label="Search"></span>
+      <span class="bi bi-person" aria-label="User"></span>
+      <span class="bi bi-heart" aria-label="Wishlist"></span>
+      <span class="bi bi-cart4" aria-label="Cart"></span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="content-layout">
+
+      <!-- ASIDE -->
+      <aside>
+        <h3>Filters</h3>
+        <ol>
+          <li><a href="#">Price Range</a></li>
+          <li><a href="#">Brands</a></li>
+          <li><a href="#">Ratings</a></li>
+          <li><a href="#">Offers</a></li>
+        </ol>
+      </aside>
+
+      <!-- MAIN SECTION -->
+      <section class="main-section">
+        <article>
+          <span class="bi bi-lightning-fill"></span>
+          Happyyyy Dusseraa Big Deals On
+          <span class="bi bi-lightning-fill"></span>
+        </article>
+
+        <div class="dialog-item">
+          <button onclick="document.getElementById('cartDialog').showModal()">Add to Cart</button>
+          <dialog id="cartDialog">
+            <p> Item added to your cart!</p>
+            <button onclick="document.getElementById('cartDialog').close()">Close</button>
+          </dialog>
+        </div>
+            
+        <!-- PRODUCT GRID -->
+        <div class="product-grid">
+          <div class="product-card">
+            <img src="../public/images/samsung.jpg" alt="Samsung">
+
+            <h4>Samsung Galaxy</h4>
+            <p>$25.00</p>
+            <button>Add to Cart</button>
+          </div>
+          <div class="product-cards">
+            <img src="../public/images/moto.jpg" alt="Motorola">
+            <h4>Motorola</h4>
+            <p>$45.00</p>
+            <button>Add to Cart</button>
+          </div>
+          <div class="product-card">
+            <img src="../public/images/realme.avif" alt="Realme">
+            <h4>Realme Phone</h4>
+            <p>$15.00</p>
+            <button>Add to Cart</button>
+          </div>
+          <div class="product-card">
+            <img src="../public/images/iphone.jpg" alt="iPhone">
+            <h4>Iphone 16 Pro Max</h4>
+            <p>$100000.00</p>
+            <button>Add to Cart</button>
+          </div>
+          <div class="product-card">
+            <img src="../public/images/redmi.jpg" alt="Redmi">
+            <h4>Redmi</h4>
+            <p>$45.00</p>
+            <button>Add to Cart</button>
+          </div>
+          <div class="product-card">
+            <img src="../public/images/vivo.jpg" alt="Vivo">
+            <h4>Vivo</h4>
+            <p>$45.00</p>
+            <button>Add to Cart</button>
+          </div>
+          
+          <!--Figure Caption-->
+          <div class="product-card">
+  <figure>
+    <img src="../public/images/samsung.jpg" alt="Samsung Galaxy Phone">
+    <figcaption>Samsung Galaxy - $25.00</figcaption>
+  </figure>
+
+</div>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="social-icons">
+      <h4>Shopper</h4>
+      <div class="social-icons">
+        <div class="social-icons">
+    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+        <span class="bi bi-facebook"></span>
+    </a>
+    <a href="https://www.snapchat.com" target="_blank" aria-label="Snapchat">
+        <span class="bi bi-snapchat"></span>
+    </a>
+    <a href="https://www.twitter.com" target="_blank" aria-label="Twitter">
+        <span class="bi bi-twitter"></span>
+    </a>
+    <a href="https://www.google.com" target="_blank" aria-label="Google">
+        <span class="bi bi-google"></span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=Mj0wufaHYb8" target="_blank" aria-label="YouTube">
+        <span class="bi bi-youtube"></span>
+    </a>
+</div>
+</div>
+    </div>
+
+    <div>
+      <h4>Support</h4>
+      <span>Contact Us</span>
+      <span>FAQs</span>
+      <span>Size Guide</span>
+      <span>Shipping & Returns</span>
+      <span>Privacy Policy</span>
+    </div>
+
+    <div>
+      <h4>Shop</h4>
+      <span>Men's Shopping</span>
+      <span>Women's Shopping</span>
+      <span>Kids Shopping</span>
+      <span>Discounts</span>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <span>About Us</span>
+      <span>Our Story</span>
+      <span>Careers</span>
+      <span>Terms & Conditions</span>
+      <span>Privacy Policy</span>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <address>
+        Address: 123 Amazon St, Shopping City<br>
+        Phone: +1 234 567 890<br>
+        Email: helper@gmail.com
+      </address>
+    </div>
+  </footer>
+
+</body>
+</html>

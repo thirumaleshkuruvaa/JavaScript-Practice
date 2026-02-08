@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      function Dell() {
+        document.querySelector("p").innerHTML =
+          "Special Offer on Cloud Computing -50% offer";
+      }
+      function Hp() {
+        document.querySelector("p").innerHTML = "December Offers ";
+      }
+    </script>
+  </head>
+  <body>
+    <img
+      ontouchstart="Dell()"
+      src="../public/images/dell.avif"
+      id="dell"
+      width="200"
+      height="200"
+    />
+    <img
+      ontouchstart="HP()"
+      src="../public/images/hp.avif"
+      id="hp"
+      width="200"
+      height="200"
+    />
+    <p></p>
+  </body>
+</html>

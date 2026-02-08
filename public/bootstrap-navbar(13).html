@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NavBar Example</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Navbar -->
+     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+     <div class="container-fluid ">
+<!--Brand-->
+        <a class="navbar-brand" href="#">
+            <img src="../public/images/amazon-header-logo.png" alt="amazon-header-logo" width="100" height="70" class="d-inline-block align-text-top">
+        </a>
+<!--Toggler for mobile-->
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+    aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+<!--Navbar links-->
+<div class="collapse navbar-collapse" id="navbarContent">
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">Products</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">About</a>
+        </li>
+        <!--Dropdown-->
+        <li class="nav-item dropdown">
+            <a  class="nav-link dropdown-toggle " href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categories</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="https://www.amazon.in/electronics/b/?ie=UTF8&node=976419031&ref_=nav_cs_electronics">Electronics </a></li>
+                <li><a class="dropdown-item" href="https://www.amazon.in/b?node=1571271031">Clothing </a></li>
+                <li><a class="dropdown-item" href="https://www.amazon.in/mobile-phones/b/?ie=UTF8&node=1389401031&ref_=nav_cs_mobiles">Mobiles</a></li>
+            </ul>
+        </li>
+</ul>
+<!--Right side icons-->
+<form class="d-flex">
+    <input class="form-control" type="search"  placeholder="Search Amazon.in" >
+    <button  class="btn btn-light ms-2" type="submit">
+        <span class="bi bi-search"></span>
+    </button>
+    
+    <a class="btn btn-light ms-2" href="https://www.amazon.in/gp/cart/view.html?ref_=nav_cart"><span class="bi bi-cart"></span></a>
+    <a class="btn btn-light ms-2" href=" https://www.amazon.in/ap/signin?openid.pape.max_auth_age=0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fcart%2Fview.html%2F%3Fie%3DUTF8%26ref_%3Dnav_em_hd_re_signin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.assoc_handle=inflex&openid.mode=checkid_setup&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&ref_%3Dnav_em_hd_clc_signin"><span class="bi bi-person"></span></a>
+</form>
+</div>
+     </div>
+     </nav>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

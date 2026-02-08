@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      var table = document.createElement("table");
+      var thead = document.createElement("thead");
+      var tbody = document.createElement("tbody");
+
+      // ---------------- HEADER ROW ----------------
+      var tr1 = document.createElement("tr");
+      var th1 = document.createElement("th");
+      var th2 = document.createElement("th");
+      var th3 = document.createElement("th");
+
+      th1.innerText = "Name";
+      th2.innerText = "Age";
+      th3.innerText = "Marks";
+
+      tr1.appendChild(th1);
+      tr1.appendChild(th2);
+      tr1.appendChild(th3);
+      thead.appendChild(tr1);
+
+      // ---------------- BODY ROW 1 ----------------
+      var tr2 = document.createElement("tr");
+      var td1 = document.createElement("td");
+      var td2 = document.createElement("td");
+      var td3 = document.createElement("td");
+
+      td1.innerText = "thiru";
+      td2.innerText = "20";
+      td3.innerText = "88";
+
+      tr2.appendChild(td1);
+      tr2.appendChild(td2);
+      tr2.appendChild(td3);
+      tbody.appendChild(tr2);
+
+      // ---------------- BODY ROW 2 ----------------
+      var tr3 = document.createElement("tr");
+      var td4 = document.createElement("td");
+      var td5 = document.createElement("td");
+      var td6 = document.createElement("td");
+
+      td4.innerText = "shiva";
+      td5.innerText = "19";
+      td6.innerText = "92";
+
+      tr3.appendChild(td4);
+      tr3.appendChild(td5);
+      tr3.appendChild(td6);
+      tbody.appendChild(tr3);
+
+      // ---------------- BODY ROW 3 ----------------
+      var tr4 = document.createElement("tr");
+      var td7 = document.createElement("td");
+      var td8 = document.createElement("td");
+      var td9 = document.createElement("td");
+
+      td7.innerText = "bhaskar";
+      td8.innerText = "23";
+      td9.innerText = "75";
+
+      tr4.appendChild(td7);
+      tr4.appendChild(td8);
+      tr4.appendChild(td9);
+      tbody.appendChild(tr4);
+
+      // ---------------- LAST ROW WITH IMAGE ----------------
+      var tr5 = document.createElement("tr");
+
+      var td10 = document.createElement("td");
+      var td11 = document.createElement("td");
+      td10.textContent = "Iphone";
+      td11.textContent = "2yrs";
+      tr5.appendChild(td10);
+      tr5.appendChild(td11);
+
+      var tdImg = document.createElement("td");
+      var img = document.createElement("img");
+      img.src = "../public/images/iphone.jpg";
+      img.width = 50;
+      img.height = 50;
+      img.alt = "Iphone Image";
+      img.setAttribute("src", "../public/images/samsung.jpg");
+      console.log(img.getAttribute("src"));
+
+      tdImg.appendChild(img);
+      tr5.appendChild(tdImg);
+      tbody.appendChild(tr5);
+
+      // ---------------- APPEND TABLE ----------------
+      table.appendChild(thead);
+      table.appendChild(tbody);
+      document.body.appendChild(table);
+
+      // ---------------- STYLING ----------------
+      table.style.borderCollapse = "collapse";
+      table.style.width = "50%";
+
+      let cells = table.querySelectorAll("td, th");
+      cells.forEach((cell) => {
+        cell.style.border = "1px solid black";
+        cell.style.padding = "10px";
+      });
+
+      /*   //Remove entire rows
+            let removeRows = table.querySelectorAll("tr");
+            removeRows.forEach((rows) => rows.remove()); */
+
+      /*   // Removing specific  entire row by using id
+            tr3.id = "rowShiva";
+            var removeRowShiva = document.getElementById("rowShiva");
+            rowShivaRemove.remove(); */
+      /* 
+            //Removing cell in row by using id
+      td6.id = "marksCell";
+      var removeMarkCell = document.getElementById("marksCell");
+      removeMarkCell.remove(); */
+
+      td1.addEventListener("dblclick", function () {
+        alert(`You Clicked:${td1.textContent}`);
+      });
+
+      function highlightMarks() {
+        td6.style.backgroundColor = "yellow";
+        alert("Marks: " + td6.textContent);
+      }
+
+      // Add the event listener
+      td6.addEventListener("click", highlightMarks);
+
+      // Remove the event listener
+      td6.removeEventListener("click", highlightMarks);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // -------------------------------
+      // 1️ FETCH using .then() and .catch()
+      // -------------------------------
+
+      // Fetching single user data from API
+      fetch("https://jsonplaceholder.typicode.com/users/1")
+        .then((response) => response.json()) // Step 1: Convert response to JSON
+        .then((data) => {
+          console.log("User Data:", data); // Step 2: Handle success data
+        })
+        .catch((error) => {
+          console.log("Error occurred:", error); // Step 3: Handle any errors
+        });
+
+      // -------------------------------
+      // 2️ FETCH local Mobiles.json (Promise Way)
+      // -------------------------------
+
+      fetch("../Data/Mobiles.json")
+        .then((response) => response.json()) // Convert response to JSON
+        .then((data) => {
+          console.log("Mobiles Data:", data); // Print the data
+        })
+        .catch((error) => {
+          console.log("Error:", error); // Print error if failed
+        });
+      // -------------------------------
+      //  3 ASYNC / AWAIT version (Modern way)
+      // -------------------------------
+
+      async function loadMobiles() {
+        try {
+          // await: Wait until fetch completes
+          const response = await fetch("../Data/Mobiles.json");
+
+          // await: Wait until JSON conversion completes
+          const data = await response.json();
+
+          console.log("Mobiles Data (async):", data); // Output data
+        } catch (error) {
+          console.log("Error:", error); // Handle error
+        } finally {
+          console.log("Operation Completed");
+        }
+      }
+
+      // Calling the async function
+      loadMobiles();
+    </script>
+  </body>
+</html>

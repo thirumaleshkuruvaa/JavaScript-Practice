@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+    function f1(){
+        var x;   //Declaring
+        x=10;     //Assignment
+        if(x==10){
+            var y =20;    // Intialliazation
+            y=30;         //shadowing
+        }
+        document.write("x=" + x + "<br>" + "y=" + y);
+
+    }
+    f1();
+     function f2(){
+        let  x=10;
+        x=10;
+        if(x==10){
+            let y=20;
+            y=30;  //Reassignment
+        }
+        document.write("x=" + x + "<br>" + "y=" + y);  //Error: y is not defined
+    }
+    f2();
+    function f3(){
+        const x=10;
+        x=20;   //Error: Assignment to constant variable
+        document.write("x=" + x);
+    }
+    f3();
+</script>
+</head>
+<body>
+    
+</body>
+</html>

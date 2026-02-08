@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Selectors Example</title>
+  <style>
+    /* 1. Universal Selector */
+    * {
+      font-family: Arial, sans-serif;
+    }
+
+    /* 2. Type Selector */
+    h1 {
+      color: darkblue;
+    }
+
+    /* 3. Class Selector */
+    .highlight {
+      background-color: yellow;
+    }
+
+    /* 4. ID Selector */
+    #special {
+      color: red;
+      font-weight: bold;
+    }
+
+    /* 5. Grouping Selector */
+    h2, p {
+      margin: 10px 0;
+    }
+
+    /* 6. Descendant Selector */
+    div p {
+      color: green;
+    }
+
+    /* 7. Child Selector */
+    div > span {
+      color: orange;
+    }
+
+    /* 8. Adjacent Sibling Selector */
+    h2 + p {
+      font-style: italic;
+    }
+
+    /* 9. General Sibling Selector */
+    h2 ~ p {
+      text-decoration: underline;
+    }
+
+    /* 10. Attribute Selector */
+    input[type="text"] {
+      border: 2px solid blue;
+    }
+
+    /* 11. Pseudo-class Selector */
+    a:hover {
+      color: purple;
+    }
+
+    /* 12. Pseudo-element Selector */
+    p::first-letter {
+      font-size: 24px;
+      color: brown;
+    }
+  </style>
+</head>
+<body>
+  <h1>CSS Selectors Demo</h1>
+
+  <h2>Basic Selectors</h2>
+  <p class="highlight">This paragraph uses a class selector.</p>
+  <p id="special">This one uses an ID selector.</p>
+
+  <h2>Combinators</h2>
+  <div>
+    <p>Paragraph inside div (descendant selector)</p>
+    <span>Span inside div (child selector)</span>
+  </div>
+  <p>Paragraph after h2 (adjacent/general sibling)</p>
+  <p>Another paragraph after h2</p>
+
+  <h2>Attribute & Form Selectors</h2>
+  <input type="text" placeholder="Text input">
+  <input type="password" placeholder="Password input">
+
+  <h2>Pseudo-classes & Pseudo-elements</h2>
+  <a href="#">Hover over me</a>
+  <p>This paragraph shows a styled first letter.</p>
+</body>
+</html>

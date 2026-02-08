@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Login Modal</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+<body class="container-fluid mt-4">
+
+  <!-- Button trigger modal -->
+  <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#logininstagram">
+      Instagram Login
+  </button>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="logininstagram"  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        
+        <!-- Header -->
+        <div class="text-center mb-3">
+          <h3 class="fw-bold">Instagram</h3>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body">
+          <form>
+            <!-- Username -->
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="Phone number, username, or email" required>
+            </div>
+            <!-- Password -->
+            <div class="mb-3">
+              <input type="password" class="form-control" placeholder="Password" required>
+            </div>
+            <!-- Login Button -->
+            <div  class="text-center">
+              <button type="submit" class="btn btn-primary">Log in</button>
+            </div>
+          </form>
+
+          <!-- Divider -->
+          <div class="text-center my-3">OR</div>
+
+          <!-- Login with Facebook -->
+          <div class="text-center mb-3">
+            <a href="https://www.facebook.com" class="text-primary text-decoration-none fw-bold "><span class="bi bi-facebook"></span> Login  with Facebook</a>
+          </div>
+
+          <!-- Forgot password -->
+          <div class="text-center">
+            <a href="#" class="text-muted text-decoration-none">Forgot password?</a>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer justify-content-center">
+          <p class="mb-0">Don't have an account? <a href="https://www.facebook.com" class="text-primary text-decoration-none"  >Sign up</a></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

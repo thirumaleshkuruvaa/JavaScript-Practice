@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EMI Calculator</title>
+
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+  </head>
+
+  <body class="container-fluid bg-dark text-white">
+    <h1 class="text-center my-4">EMI Calculator</h1>
+
+    <div class="m-4 p-4 bg-white text-dark rounded shadow">
+      <!-- Amount Section -->
+      <div class="row mb-4">
+        <div class="col">
+          <label class="form-label">Amount You Need (₹)</label>
+
+          <input
+            type="range"
+            id="amountRange"
+            min="5000"
+            max="1000000"
+            step="5000"
+            class="form-range"
+            value="100000"
+            oninput="syncAmountRange()"
+          />
+
+          <input
+            type="number"
+            id="amount"
+            class="form-control mt-2"
+            value="100000"
+            oninput="syncAmountInput()"
+          />
+        </div>
+
+        <!-- Interest Section -->
+        <div class="col">
+          <label class="form-label">Interest Rate (%)</label>
+
+          <input
+            type="range"
+            id="rateRange"
+            min="1"
+            max="20"
+            step="0.1"
+            class="form-range"
+            value="10"
+            oninput="syncRateRange()"
+          />
+
+          <input
+            type="number"
+            id="rate"
+            class="form-control mt-2"
+            value="10"
+            oninput="syncRateInput()"
+          />
+        </div>
+
+        <!-- Years Section -->
+        <div class="col">
+          <label class="form-label">Duration (Years)</label>
+
+          <input
+            type="range"
+            id="yearsRange"
+            min="1"
+            max="30"
+            step="1"
+            class="form-range"
+            value="10"
+            oninput="syncYearsRange()"
+          />
+
+          <input
+            type="number"
+            id="years"
+            class="form-control mt-2"
+            value="10"
+            oninput="syncYearsInput()"
+          />
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="row">
+        <div class="col text-center">
+          <button class="btn btn-primary me-2" onclick="calculateEMI()">
+            <span class="bi bi-calculator"></span> Calculate
+          </button>
+
+          <button class="btn btn-secondary" onclick="resetForm()">
+            <span class="bi bi-arrow-clockwise"></span> Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="row mt-4">
+        <div class="col text-center">
+          <h4 id="result" class="text-success"></h4>
+          <h5 id="totalInterest" class="text-danger"></h5>
+          <h5 id="totalAmount" class="text-info"></h5>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ---------------- SYNC FUNCTIONS (SLIDER ↔ INPUT) ----------------
+
+      function syncAmountRange() {
+        document.getElementById("amount").value =
+          document.getElementById("amountRange").value;
+      }
+      function syncAmountInput() {
+        let v = document.getElementById("amount").value;
+        if (v >= 5000 && v <= 1000000)
+          document.getElementById("amountRange").value = v;
+      }
+
+      function syncRateRange() {
+        document.getElementById("rate").value =
+          document.getElementById("rateRange").value;
+      }
+      function syncRateInput() {
+        let v = document.getElementById("rate").value;
+        if (v >= 1 && v <= 20) document.getElementById("rateRange").value = v;
+      }
+
+      function syncYearsRange() {
+        document.getElementById("years").value =
+          document.getElementById("yearsRange").value;
+      }
+      function syncYearsInput() {
+        let v = document.getElementById("years").value;
+        if (v >= 1 && v <= 30) document.getElementById("yearsRange").value = v;
+      }
+
+      // ---------------- EMI CALCULATION ----------------
+
+      function calculateEMI() {
+        let P = parseFloat(document.getElementById("amount").value);
+        let annualRate = parseFloat(document.getElementById("rate").value);
+        let years = parseFloat(document.getElementById("years").value);
+
+        let R = annualRate / 12 / 100;
+        let N = years * 12;
+
+        let EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+        let totalAmount = EMI * N;
+        let totalInterest = totalAmount - P;
+
+        document.getElementById(
+          "result"
+        ).innerHTML = `💰 Monthly EMI: <strong>₹${EMI.toFixed(2)}</strong>`;
+
+        document.getElementById(
+          "totalInterest"
+        ).innerHTML = `📌 Total Interest: <strong>₹${totalInterest.toFixed(
+          2
+        )}</strong>`;
+
+        document.getElementById(
+          "totalAmount"
+        ).innerHTML = `📦 Total Amount Payable: <strong>₹${totalAmount.toFixed(
+          2
+        )}</strong>`;
+      }
+
+      // ---------------- RESET ----------------
+
+      function resetForm() {
+        document.getElementById("amount").value = 100000;
+        document.getElementById("amountRange").value = 100000;
+
+        document.getElementById("rate").value = 10;
+        document.getElementById("rateRange").value = 10;
+
+        document.getElementById("years").value = 10;
+        document.getElementById("yearsRange").value = 10;
+
+        document.getElementById("result").innerHTML = "";
+        document.getElementById("totalInterest").innerHTML = "";
+        document.getElementById("totalAmount").innerHTML = "";
+      }
+    </script>
+  </body>
+</html>

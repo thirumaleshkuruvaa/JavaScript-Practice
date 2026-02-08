@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Output Techniques Demo</title>
+
+    <script type="text/javascript">
+      function DeleteClick() {
+        // 1️ alert()
+        alert("Record Deleted");
+        alert("First Line\nSecond Line\nThird Line");
+
+        // 2️ confirm()
+        let flag = confirm("Are you sure to delete this record?");
+
+        if (flag) {
+          alert("Record Deleted");
+        } else {
+          alert("Record Not Deleted");
+        }
+
+        // 3️ document.write()
+        // (Only works while page is loading; after click it replaces full page)
+        if (flag) {
+          document.write(
+            "<h2 style='color:green'>Record Deleted (document.write)</h2>"
+          );
+        }
+
+        // 4️ innerHTML
+        document.getElementById("outputHTML").innerHTML = flag
+          ? "<b style='color:green'>Deleted using innerHTML</b>"
+          : "<b style='color:red'>Not Deleted using innerHTML</b>";
+
+        // 5️ textContent
+        document.getElementById("outputText").textContent = flag
+          ? "Deleted (textContent)"
+          : "Cancelled (textContent)";
+
+        // 6️ console.log()
+        console.log("Delete operation flag:", flag);
+      }
+    </script>
+  </head>
+
+  <body>
+    <h2>JavaScript Output Techniques</h2>
+
+    <button onclick="DeleteClick()" type="button">Delete</button>
+
+    <hr />
+
+    <!-- For innerHTML output -->
+    <p id="outputHTML"></p>
+
+    <!-- For textContent output -->
+    <p id="outputText"></p>
+  </body>
+</html>

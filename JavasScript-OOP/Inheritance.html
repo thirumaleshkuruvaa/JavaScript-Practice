@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inheritance Example</title>
+    <script>
+      class Employee {
+        constructor(id, name) {
+          this.id = id;
+          this.name = name;
+        }
+
+        detail() {
+          document.write(`ID: ${this.id}, Name: ${this.name} <br>`);
+        }
+      }
+
+      class Manager extends Employee {
+        constructor(id, name, department) {
+          super(id, name);
+          this.department = department;
+        }
+
+        detail() {
+          document.write(
+            `ID: ${this.id}, Name: ${this.name}, Department: ${this.department} <br>`
+          );
+        }
+      }
+
+      class Admin extends Employee {
+        constructor(id, name, role) {
+          super(id, name);
+          this.role = role;
+        }
+
+        detail() {
+          document.write(
+            `ID: ${this.id}, Name: ${this.name}, Role: ${this.role} <br>`
+          );
+        }
+      }
+
+      // Create objects
+      let e1 = new Employee(1, "Thiru");
+      let m1 = new Manager(2, "Bhaskar", "IT");
+      let a1 = new Admin(3, "Megharaju", "SuperAdmin");
+
+      e1.detail();
+      m1.detail();
+      a1.detail();
+
+      // Polymorphism
+      const employees = [
+        new Employee(1, "Thiru"),
+        new Manager(2, "Bhaskar", "IT"),
+        new Admin(3, "Megharaju", "SuperAdmin"),
+      ];
+
+      for (let emp of employees) {
+        emp.detail();
+      }
+    </script>
+  </head>
+  <body></body>
+</html>

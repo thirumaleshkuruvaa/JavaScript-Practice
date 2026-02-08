@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Refer Elements Example</title>
+    <style>
+      #regBtn {
+        background-color: yellow;
+      }
+      #loginBtn {
+        background-color: green;
+      }
+    </style>
+
+    <script type="text/javascript">
+      //console.log(document.title);
+
+      function bodyload() {
+        // -------------------------------
+        // 1) By DOM Hierarchy (Index Numbers)
+        // Access first <img> in document using images[0]
+        window.document.images[0].src = "../public/images/iphone.jpg";
+
+        // Access the 1st form’s 2nd element (button)
+        window.document.forms[0].elements[1].value = "Register";
+
+        // Access the 2nd form’s 2nd element (button)
+        window.document.forms[1].elements[1].value = "Login";
+
+        // -------------------------------//
+
+        // 2) By Reference Name (using 'name' attribute)
+        // Access image by name="pic"
+        pic.src = "../public/images/fashion.jpg";
+
+        // Access button inside form name="frmregister" by its element name
+        frmregister.btnregister.value = "Register (Name)";
+
+        // Access button inside form name="frmlogin" by its element name
+        frmlogin.btnlogin.value = "Login (Name)";
+
+        // -------------------------------
+        // 3) By Unique ID (Recommended)
+        // Access elements using getElementById("id")
+        document.getElementById("regBtn").value = "Register (ID)";
+        document.getElementById("loginBtn").value = "Login (ID)";
+        document.getElementById("mainImage").src =
+          "../public/images/iphone.jpg";
+
+        // document.getElementsByTagName("img")[0].src = "../public/images/amazon-icon.png";
+
+        // -------------------------------
+        // 4) By CSS Selector (querySelector)
+        // Selects the FIRST <img> in the document
+        // More flexible because you can use CSS selectors
+        document.querySelector("img").src = "../public/images/amazon-icon.png";
+        document.querySelector("#regBtn").value = "Register (QuerySelector)";
+        document.querySelector("#loginBtn").value = "Login(QuerySelector)";
+
+        document.querySelectorAll(".msg")[1].innerHTML = "Kuruva Thirumalesh";
+
+        document.querySelector(".msg").innerHTML = " heyyyy";
+      }
+    </script>
+  </head>
+  <body onload="bodyload()">
+    <!-- DOM Hierarchy / Name / ID / QuerySelector can all access this image -->
+    <div>
+      <img name="pic" id="mainImage" border="1" width="120" height="120" />
+    </div>
+
+    <!-- Form 1: Register -->
+    <div>
+      <h3>Register</h3>
+      <form name="frmregister">
+        Username: <input name="username" type="text" />
+        <!-- Can be accessed by index, name="btnregister", id="regBtn" -->
+        <input name="btnregister" type="button" id="regBtn" />
+      </form>
+    </div>
+
+    <!-- Form 2: Login -->
+    <div>
+      <h3>Login</h3>
+      <form name="frmlogin">
+        Mobile: <input name="emailname" type="email" />
+        <!-- Can be accessed by index, name="btnlogin", id="loginBtn" -->
+        <input name="btnlogin" type="button" id="loginBtn" />
+      </form>
+    </div>
+    <p class="msg">Hello</p>
+    <p class="msg">Hi</p>
+  </body>
+</html>

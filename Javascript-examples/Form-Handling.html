@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Handling</title>
+    <style>
+      input:invalid {
+        border: 2px solid red;
+      }
+      input:valid {
+        border: 2px solid green;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="myForm">
+      <label>UserName:</label>
+      <input
+        type="text"
+        pattern="^[a-zA-Z0-9_]{3,16}$"
+        placeholder="Enter your Name"
+        required
+      /><br /><br />
+
+      <label>Mobile No:</label>
+      <input
+        type="tel"
+        pattern="^[6-9][0-9]{9}$"
+        placeholder="Enter your Mobile Number"
+        required
+      /><br /><br />
+
+      <label>Email:</label>
+      <input
+        type="email"
+        pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+        placeholder="Enter your Email"
+        required
+      /><br /><br />
+
+      <label>Age:</label>
+      <input
+        type="number"
+        min="1"
+        max="100"
+        placeholder="Enter your Age"
+        required
+      /><br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      const form = document.getElementById("myForm");
+      const inputs = form.querySelectorAll("input");
+
+      // Event: form submit
+      form.addEventListener("submit", function (e) {
+        e.preventDefault(); // prevent default form submission
+        alert("Form Submitted Successfully!");
+        form.reset(); // reset the form after submission
+      });
+
+      // Event: input focus and blur
+      inputs.forEach((input) => {
+        input.addEventListener("focus", function () {
+          console.log(`${this.placeholder} is focused`);
+        });
+
+        input.addEventListener("blur", function () {
+          console.log(`${this.placeholder} lost focus`);
+        });
+
+        // Event: input value change
+        input.addEventListener("input", function () {
+          console.log(`${this.placeholder} value: ${this.value}`);
+        });
+
+        // Event: change (fires when value changes and focus is lost)
+        input.addEventListener("change", function () {
+          console.log(`${this.placeholder} changed to: ${this.value}`);
+        });
+      });
+    </script>
+  </body>
+</html>

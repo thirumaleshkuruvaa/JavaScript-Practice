@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LocalStorage Example</title>
+    <script>
+      function saveData() {
+        var user = {
+          name: "Thiru",
+          age: 20,
+          course: "Java Full Stack",
+        };
+
+        localStorage.setItem("user", JSON.stringify(user));
+
+        alert("Saved Data");
+      }
+
+      function retrieveData() {
+        const data = JSON.parse(localStorage.getItem("user"));
+        console.log(data.name);
+        console.log(data.age);
+        console.log(data.course);
+
+        let b = localStorage.getItem("Uname");
+        console.log(b);
+      }
+
+      function removeData() {
+        localStorage.removeItem("name");
+        alert("Removed Data");
+      }
+
+      function clearAll() {
+        localStorage.clear();
+        alert("All Data Cleared");
+      }
+    </script>
+  </head>
+  <body>
+    <button onclick="saveData()">Save</button>
+    <button onclick="retrieveData()">Retrieve</button>
+    <button onclick="removeData()">Remove</button>
+    <button onclick="clearAll()">Clear All</button>
+  </body>
+</html>

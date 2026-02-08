@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <script>
+      // -------------------------------
+      // Product Object with Date
+      // -------------------------------
+      var product = {
+        Name: "Iphone",
+        mfd: new Date("2023-06-15 18:30:20.1"), // manufacturing date
+      };
+
+      // Modifying date values
+      product.mfd.setMonth(2); // Month changed to March (0-based)
+      product.mfd.setDate(12); // Date changed to 12
+
+      // Display product name and date
+      document.write(`Name: ${product.Name} <br> Mfd: ${product.mfd} <br>`);
+
+      // Display in local date format
+      document.write(`Mfd Date: ${product.mfd.toLocaleDateString()} <br>`);
+
+      // Arrays for weekday & month names
+      var weekdays = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var months = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
+
+      // Display different parts of the date
+      document.write(`
+        Manufactured Year: ${product.mfd.getFullYear()} <br>
+        Manufactured Month: ${product.mfd.getMonth() + 1} <br>
+        Manufactured Month Name: ${months[product.mfd.getMonth()]} <br>
+        Manufactured Date: ${product.mfd.getDate()} <br>
+        Manufactured Day of Week (0-6): ${product.mfd.getDay()} <br>
+        Manufactured Day of Week Name: ${weekdays[product.mfd.getDay()]} <br>
+        Manufactured Hours: ${product.mfd.getHours()} <br>
+        Manufactured Minutes: ${product.mfd.getMinutes()} <br>
+        Manufactured Seconds: ${product.mfd.getSeconds()} <br>
+        Manufactured Milliseconds: ${product.mfd.getMilliseconds()} <br>
+        Manufactured Time (in ms since Jan 1,1970): ${product.mfd.getTime()} <br>
+        `);
+
+      // ----------------------------------
+      // Clock & Timer Section
+      // ----------------------------------
+
+      var weekdays = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      var months = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
+
+      // Function to set full date & time on <p> tag
+      function setClock() {
+        var now = new Date();
+
+        // Updating <p> inner HTML
+        document.querySelector("p").innerHTML = `
+                Today is ${weekdays[now.getDay()]}, ${
+          months[now.getMonth()]
+        } ${now.getDate()}, ${now.getFullYear()} 
+                <br>
+                ${now.toLocaleTimeString()}
+            `;
+      }
+
+      // Function to update only the time every 1 second
+      function setTimer() {
+        var now = new Date();
+        document.getElementById("time").innerHTML = now.toLocaleTimeString();
+      }
+
+      // Function that runs on page load
+      function bodyload() {
+        // Updating time every second
+        setInterval(setTimer, 1000);
+
+        var now = new Date();
+        var hrs = now.getHours();
+
+        // Getting elements
+        var status = document.getElementById("status");
+        var poster = document.getElementById("poster");
+
+        // Changing greeting based on time
+        if (hrs >= 0 && hrs < 12) {
+          status.innerHTML = "Good Morning!";
+          poster.src = "../public/images/GM.jpg"; // morning image
+        } else if (hrs >= 12 && hrs < 18) {
+          status.innerHTML = "Good Afternoon!";
+          poster.src = "../public/images/Ga.jpg";
+        } else {
+          status.innerHTML = "Good Evening!";
+          poster.src = "../public/images/GE.jpg";
+        }
+      }
+    </script>
+  </head>
+
+  <body onload="bodyload()">
+    <!-- Display date -->
+    <p align="center" id="date"></p>
+
+    <!-- Display live time -->
+    <p align="center" id="time"></p>
+
+    <!-- Display greeting -->
+    <p align="center" id="status"></p>
+
+    <!-- Display image based on time -->
+    <p align="center">
+      <img id="poster" width="200" height="100" />
+    </p>
+  </body>
+</html>

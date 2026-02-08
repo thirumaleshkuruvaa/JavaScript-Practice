@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Functions-Practice</title>
+
+    <script>
+      // -----------------------------------------------------
+      // Function Expression Example
+      // -----------------------------------------------------
+      var f = function Demo() {
+        document.write("Hello JavaScript from Functions " + "<br>");
+      };
+      f(); // calling function expression
+
+      // -----------------------------------------------------
+      // Arrow Function Example
+      // -----------------------------------------------------
+      var Multiplication = (a, b) => {
+        return a * b; // returns product of two numbers
+      };
+      document.write(Multiplication(10, 20) + "<br>"); // output: 200
+
+      // -----------------------------------------------------
+      // Arrow Function returning an Object
+      // NOTE: () is used to return object directly
+      // -----------------------------------------------------
+      var Details = () => ({
+        name: "thiru",
+        Age: 20,
+        Gender: "Male",
+      });
+
+      // Display object as JSON string
+      document.write(JSON.stringify(Details()));
+
+      // OR accessing values directly
+      let d = Details();
+      document.write(`
+        Name : ${d.name} <br>
+        Age  : ${d.Age} <br>
+        Gender : ${d.Gender}
+      `);
+
+      // -----------------------------------------------------
+      // Rest Parameters Example
+      // ...Details collects all arguments into an array
+      // Array Destructuring used to extract values
+      // -----------------------------------------------------
+      function restParameters(...Details) {
+        var [name, age, gender, city, state, country] = Details;
+
+        document.write(`
+          <br>--- Using Rest Parameters ---<br>
+          Name: ${name} <br>
+          Age: ${age}  <br>
+          Gender: ${gender} <br>
+          City: ${city}  <br>
+          State: ${state} <br>
+          Country: ${country} <br>
+        `);
+      }
+
+      // Passing multiple values
+      restParameters("ramu", 20, "male", "Kurnool", "Andhra Pradesh", "India");
+
+      // -----------------------------------------------------
+      // Spread Parameters Example
+      // Spread (...) expands array values into single values
+      // -----------------------------------------------------
+      function spreadParameters(name, age, gender, city, state, country) {
+        document.write(`
+          <br>--- Using Spread Operator ---<br>
+          Name: ${name} <br>
+          Age: ${age} <br>
+          Gender: ${gender} <br>
+          City: ${city} <br>
+          State: ${state} <br>
+          Country: ${country} <br>
+        `);
+      }
+
+      // Array containing person details
+      var person = ["ramu", 20, "male", "Kurnool", "Andhra Pradesh", "India"];
+
+      // Spread the array into individual function arguments
+      spreadParameters(...person);
+    </script>
+  </head>
+
+  <body></body>
+</html>

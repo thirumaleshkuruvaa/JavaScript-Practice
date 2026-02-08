@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix Sign Up</title>
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link rel="icon" type="image/ico" href="public/images/netflix.ico" />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: url("https://assets.nflxext.com/ffe/siteui/vlv3/72bbcc46-904f-45ec-86cc-82f7e250734b/web_tall_panel/IN-en-20250728-TRIFECTA-perspective_acdc68eb-623e-41ec-8537-f483edf472fd_large.jpg")
+            center/cover no-repeat,
+          rgba(0, 0, 0, 0.5);
+        background-blend-mode: darken;
+        color: white;
+      }
+
+      header {
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      header img {
+        height: 40px;
+      }
+
+      .lang-select {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 5px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .lang-select:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      section {
+        text-align: center;
+        padding: 100px 20px 40px;
+      }
+      section h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+      section p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+      }
+
+      main {
+        display: flex;
+        justify-content: center;
+      }
+      form {
+        display: flex;
+        gap: 10px;
+      }
+      input[type="email"] {
+        padding: 15px;
+        font-size: 1rem;
+        border: none;
+        width: 300px;
+      }
+      button {
+        padding: 15px 25px;
+        background-color: red;
+        border: none;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: darkred;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Logonetflix.png"
+        alt="Netflix Logo"
+      />
+
+      <!-- Globe Symbol (Language Selector) -->
+      <div class="lang-select">
+        <i class="bi bi-globe"></i>
+        <span>English</span>
+      </div>
+    </header>
+
+    <!-- Section -->
+    <section>
+      <h1>Unlimited movies, TV shows, and more.</h1>
+      <p>Watch anywhere. Cancel anytime.</p>
+    </section>
+
+    <!-- Main -->
+    <main>
+      <form>
+        <input type="email" placeholder="Email address" required />
+        <button type="submit">Get Started</button>
+      </form>
+    </main>
+  </body>
+</html>

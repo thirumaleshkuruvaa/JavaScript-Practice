@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <script>
+      // ----------------------------------------------------
+      // Function Expression
+      // ----------------------------------------------------
+      var welcome = function () {
+        document.write(`Welcome to Javascript <br>`);
+      };
+
+      // ------------------------s----------------------------
+      // Function Declaration
+      // ----------------------------------------------------
+      function hello() {
+        document.write(`Hello World <br>`);
+      }
+
+      // Calling both functions
+      welcome();
+      hello();
+
+      // ----------------------------------------------------
+      // Assigning a function dynamically based on condition
+      // ----------------------------------------------------
+      var result = function () {}; // default empty function
+
+      var password = prompt("Enter your password:");
+
+      if (password == "admin") {
+        result = function () {
+          document.write("Welcome Admin <br>");
+        };
+      } else {
+        result = function () {
+          document.write("Invalid Password <br>");
+          document.write("Welcome Guest <br>");
+        };
+      }
+
+      result(); // Execute selected function
+
+      // ----------------------------------------------------
+      // Function with Object + Callback Function
+      // ----------------------------------------------------
+      function Demo(product, print) {
+        print(); // Execute callback
+
+        // Display product details
+        document.write(`
+          Name: ${product.name}<br>
+          Price: ${product.price}<br>
+        `);
+      }
+
+      // Calling Demo() with object + callback
+      Demo({ name: "Iphone", price: 10000 }, function () {
+        document.write("Helloo World! <br>");
+      });
+
+      // ----------------------------------------------------
+      // Function to print items using innerHTML
+      // ----------------------------------------------------
+      function Items(product, print) {
+        print(); // Execute callback
+
+        document.body.innerHTML += `
+          Name: ${product.name}<br>
+          Price: ${product.price}<br>
+        `;
+      }
+
+      Items({ name: "Iphone", price: 10000 }, function () {
+        document.body.innerHTML += "Helloo World! <br>";
+      });
+
+      // ----------------------------------------------------
+      // Normal Function With Parameters
+      // ----------------------------------------------------
+      function Details(id, name, price, stock) {
+        document.write(`
+          Id: ${id}<br>
+          Name: ${name}<br>
+          Price: ${price}<br>
+          Stock: ${stock}<br>
+        `);
+      }
+
+      Details(101, "Laptop", 50000, 20);
+
+      // ----------------------------------------------------
+      // Rest Parameter + Array Destructuring
+      // ----------------------------------------------------
+      function Products(...items) {
+        var [name, price, stock, ratings] = items;
+
+        document.write(`
+          Name: ${name}<br>
+          Price: ${price}<br>
+          Stock: ${stock}<br>
+          Ratings: ${ratings}<br>
+        `);
+      }
+
+      Products("Tablet", 15000, 30, 4.5);
+
+      // ----------------------------------------------------
+      // Spread Operator Example
+      // ----------------------------------------------------
+      function Demo2(a, b, c, d) {
+        document.write(`
+          a: ${a}<br>
+          b: ${b}<br>
+          c: ${c}<br>
+          d: ${d}<br>
+        `);
+      }
+
+      var values = [10, 20, 30, 40];
+      Demo2(...values);
+
+      // ----------------------------------------------------
+      // Function Returning a Value
+      // ----------------------------------------------------
+      function Add(a, b) {
+        return a + b;
+      }
+
+      function Print() {
+        document.write(`Addition is : ${Add(10, 20)} <br>`);
+      }
+
+      Print();
+
+      // ----------------------------------------------------
+      // Nested Functions (Closure Example)
+      // ----------------------------------------------------
+      function Outer() {
+        let x = 10;
+
+        function Inner() {
+          let y = 30;
+          return x + y; // accessing outer variable
+        }
+
+        document.write(`Addition is : ${Inner()} <br>`);
+      }
+
+      Outer();
+
+      // ----------------------------------------------------
+      // Generator Function
+      // ----------------------------------------------------
+      function* Numbers() {
+        yield 10;
+        yield 20;
+      }
+
+      var n = Numbers();
+      console.log(n.next().value);
+
+      // ----------------------------------------------------
+      // Callback-based API simulation
+      // ----------------------------------------------------
+      function getApiUrl(url, success, failure) {
+        if (url == "http://fakeapi.com") {
+          success();
+        } else {
+          failure();
+        }
+      }
+
+      getApiUrl(
+        prompt("Enter API URL:"),
+        function () {
+          document.write("Data fetched successfully <br>");
+        },
+        function () {
+          document.write("Error in fetching data <br>");
+        }
+      );
+
+      // ----------------------------------------------------
+      // Promise Example
+      // ----------------------------------------------------
+      var GetapiUrl = new Promise(function (resolve, reject) {
+        let apiUrl = prompt("Enter API URL for Promise:");
+
+        if (apiUrl == "http://fakeapi.com") {
+          resolve("Data fetched successfully using Promise <br>");
+        } else {
+          reject("Error in fetching data using Promise <br>");
+        }
+      });
+
+      GetapiUrl.then(function (res) {
+        document.write(`Success: ${res} <br>`);
+      }).catch(function (ex) {
+        document.write(`Error: ${ex} <br>`);
+      });
+
+      // ----------------------------------------------------
+      // Recursive Function
+      // ----------------------------------------------------
+      function Factorial(n) {
+        if (n == 0) {
+          return 1;
+        } else {
+          return n * Factorial(n - 1);
+        }
+      }
+
+      document.write(`Factorial of 5 is: ${Factorial(5)} <br>`);
+
+      // ----------------------------------------------------
+      // Arrow Function
+      // ----------------------------------------------------
+      var Add = (a, b) => a + b;
+      document.write(`Addition = ${Add(90, 100)} <br>`);
+
+      // ----------------------------------------------------
+      // Fetch API Example (Corrected)
+      // ----------------------------------------------------
+      fetch("https://fakestoreapi.com/products")
+        .then((response) => response.json())
+        .then((products) => {
+          products.map((product) => {
+            document.write(product.title + "<br>");
+          });
+        });
+    </script>
+  </head>
+  <body></body>
+</html>

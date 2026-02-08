@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Links Example</title>
+    <style>
+      hr {
+        border: 5px solid black; /* Thickness + Color */
+        width: 100%; /* Line width */
+        margin: 20px auto;
+      }
+      iframe {
+        width: 400px;
+        height: 225px; /* 16:9 ratio */
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+      a {
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body vlink="green" alink="red" link="blue">
+    <!--IntreDocument -Link-->
+    <h3>Intra Document Links</h3>
+    <h1>📘 My Page</h1>
+    <p>Click the links below to jump to a section:</p>
+
+    <!-- Navigation Links -->
+    <a href="#about">Go to About</a> | <a href="#services">Go to Services</a> |
+    <a href="#contact">Go to Contact</a>
+
+    <hr />
+
+    <!-- Sections -->
+    <h2 id="about">About</h2>
+    <img src="../public/images/cybersecuity.png" height="100" width="100" />
+    <p>This is the About section. It gives details about the page.</p>
+
+    <h2 id="services">Services</h2>
+    <p>Here we describe the services we provide.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>You can reach us through email or phone.</p>
+
+    <a href="#top"> Back to Top</a>
+    <!--Inter Document Links-->
+    <h3>Inter Document Links</h3>
+    <a href="https://www.wikipedia.org">Visit Wikipedia</a>
+    <a href="https://www.google.com">Google</a>
+    <!-- External link -->
+    <a href="https://www.facebook.com">Facebook</a>
+    <!-- External link -->
+    <a href="https://www.instagram.com">Instagram</a>
+    <!-- External link -->
+    <a href="tel:+919505700451">950700451</a>
+    <!-- Telephone link -->
+    <a
+      href="https://mail.google.com/mail/?view=cm&to=thirumaleshkuruva9505@gmail.com"
+      target="_blank"
+      >Mail Me</a
+    >
+
+    <iframe
+      width="560"
+      height="315"
+      src="https://www.youtube.com/embed/KQp_7QVTK58"
+      allowfullscreen
+    ></iframe>
+    <iframe
+      width="560"
+      height="315"
+      src="https://www.youtube.com/embed/ziM_K-n6svk"
+      allowfullscreen
+    ></iframe>
+  </body>
+</html>

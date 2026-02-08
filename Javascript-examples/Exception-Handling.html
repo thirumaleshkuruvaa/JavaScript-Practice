@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      try {
+        // Code that may throw an exception
+        var a = parseInt(prompt("Enter A value"));
+        var b = parseInt(prompt("Enter B value"));
+        if (b == 0) {
+          throw new Error(" Can't Division by zero ");
+        }
+        var c = a / b;
+        document.write(`Division:${c}`);
+      } catch (ex) {
+        // Handle the exception
+        document.write(`Error: ${ex.message}`);
+      } finally {
+        // always excuetes
+        document.write("<br>Execution completed.");
+      }
+
+      function divide(a, b) {
+        try {
+          if (b === 0) {
+            // throw exception
+            throw new Error("Cannot divide by zero");
+          }
+          console.log(`${a / b}`);
+        } catch (err) {
+          // catch handles the exception
+          console.log("Error caught:", err.message);
+        } finally {
+          // finally always executes
+          console.log("Cleanup: Operation finished");
+        }
+      }
+
+      // Test cases
+      divide(10, 2); // normal division
+      divide(10, 0); // division by zero
+    </script>
+  </head>
+  <body></body>
+</html>

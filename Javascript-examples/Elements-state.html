@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    Name:
+    <input
+      type="text"
+      id="name"
+      onfocus="focusField()"
+      onblur="blurField()"
+      onchange="changedValue()"
+    />
+
+    <script>
+      function focusField() {
+        // Input has no innerHTML — use value
+        document.getElementById("name").value = "hello";
+        document.getElementById("name").style.background = "green";
+      }
+
+      function blurField() {
+        document.getElementById("name").style.background = "red";
+      }
+
+      function changedValue() {
+        alert("You typed: " + document.getElementById("name").value);
+      }
+    </script>
+  </body>
+</html>

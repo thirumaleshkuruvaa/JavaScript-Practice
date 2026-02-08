@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+<body class="container-fluid">
+<h2>TextBox,Email,Number,Password..</h2>
+<form class="w-25">
+<dl>
+    <dt>User Name</dt>
+    <dd><input type="text" class="form-control"></dd>
+    <dt>Password</dt>
+    <dd><input type="password" class="form-control"></dd>
+    <dt>Email</dt>
+     <dd><input type="emial" class="form-control"></dd>
+    <dt>Age</dt>
+    <dd><input type="number" class="form-control"></dd>
+</dl>
+<h2>Color,range,city</h2>
+<dl>
+    <dt>Select File</dt>
+    <dd><input type="file" class="form-control-file"></dd>
+    <dt>Select color</dt>
+    <dd><input type="color" class="form-control-color"></dd>
+    <dt>Range</dt>
+    <dd><input type="range" class="form-range"></dd>
+    <dt>Your City</dt>
+    <dd>
+        <select class="form-select"  >
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Chennai</option>
+            </select>
+    </dd>
+</dl>
+    <h2>Radio,checkbox,Label</h2>
+    <div>
+        <label class="form-label">Gender</label>
+        <div class="form-switch">
+          <input type="radio" class="form-check-input"  name="gender"><label>Male</label><br>
+            <input type="radio" class="form-check-input" name="gender"><label>Female</label>
+
+            </div>
+        </div>
+          <div>
+            <label>Courses</label>
+            <div>
+                <ul class="form-switch" > 
+                    <li><input type="checkbox" class="form-check-input"><label>Java</label></li>
+                    <li><input type="checkbox" class="form-check-input"><label>HTML</label></li>
+                    <li><input type="checkbox" class="form-check-input"><label>CSS</label></li>
+                    <li><input type="checkbox" class="form-check-input"><label>SQL</label></li>            
+       </ul>
+            </div>
+          </div>
+</form>
+
+
+    <h2>Amazon Search</h2>
+<form class="w-50 input-group">
+    <select>
+        <option>All</option>
+        <option>Books</option>
+        <option>Electronics</option>
+        <option>Computers</option>
+        <option>Smartphones</option>
+    </select>
+    <input type="text" placeholder="Search Amazon" class="form-control">
+    <button class="btn btn-warning"><span class="bi bi-search"></span></button>
+
+</form>
+<h2>Netflix Register</h2>
+<form class="w-50 input-group bg-black p-4">
+    <input type="email" placeholder="Email or phone number" class="form-control">
+    <button class="btn btn-danger">Get Started<sapn class="bi bi-chevron-bar-right"></sapn></button>
+</form>
+<h2>Input Group</h2>
+<form class="w-50">
+    <div class="input-group">
+    <span class="bi bi-key-fill  input-group-text" ></span>
+    <input type="password" class="form-control"  placeholder="Your Password">
+    <span class="bi bi-square input-group"></span>
+    </div>
+    <div class="mt-2 input-group ">
+    <span class="bi bi-person-fill"></span>
+    <input type="text" class="form-control" placeholder="Your Name">
+    <span class="bi bi-square input-group-text"></span>
+    </div>
+<div class="mt-2 input-group">
+    <span class="input-group-text">&#8377;</span>
+    <input type="text" class="form-control" placeholder="Amount">
+    <span class="input-group-text">.00</span>
+</div>
+
+
+</form>
+</body>
+</html>

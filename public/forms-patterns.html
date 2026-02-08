@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul {
+            list-style: none;
+            border: 1px solid gray;
+            padding: 10px;
+            width: 120px;
+            height: 60px;  /* smaller than content */
+            overflow-y: auto; /* vertical scroll only */
+        }
+        .container{
+            width: 200px;
+            height: 100px;
+            border: 1px solid gray;
+            padding: 10px;
+        }
+
+        /* default red */
+        .terms + span {
+            color: red;
+        }
+
+        /* when checkbox is checked → green */
+        .terms:checked + span {
+            color: green;
+        }
+        .terms~button{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<form>
+    <dl>
+        <dt>Select Gender</dt>
+        <dd>
+            <input type="radio" name="gender" value="Male" checked> Male
+            <input type="radio" name="gender" value="Female"> Female
+        </dd>
+
+        <dt>Terms of Service</dt>
+        <dd>
+            <input type="radio" name="tos" value="accept"> I Accept
+        </dd>
+
+        <dt>Select Course</dt>
+        <dd>
+            <input type="checkbox" name="course" value="HTML"> HTML
+            <input type="checkbox" name="course" value="Html"> Html
+            <input type="checkbox" name="course" value="CSS"> CSS
+            <input type="checkbox" name="course" value="JS" checked> JS
+            <input type="checkbox" name="course" value="PHP"> PHP
+        </dd>
+
+        <!-- Scrollable List version -->
+        <ul>
+            <li><input type="checkbox" name="course" value="HTML"> HTML</li>
+            <li><input type="checkbox" name="course" value="Html"> Html</li>
+            <li><input type="checkbox" name="course" value="CSS"> CSS</li>
+            <li><input type="checkbox" name="course" value="JS" checked> JS</li>
+            <li><input type="checkbox" name="course" value="PHP"> PHP</li>
+        </ul>
+    </dl>
+
+    <button type="submit">Register</button>
+
+    <div class="container">
+        Terms of Service
+    </div>
+    <div>
+        <input type="checkbox" class="terms" name="tos" value="accept"> 
+        <span>I Accept</span> 
+        <button>Submit</button>
+    </div>
+
+    <!-- Username validation -->
+    Test: <input type="text" name="username" 
+        pattern="(?=.*[A-Za-z])[A-Za-z0-9]{4,15}" 
+        title="Username must be 4-15 chars, contain letters and may include numbers">
+
+    <button type="submit">Submit</button>
+</form>
+
+</body>
+</html>

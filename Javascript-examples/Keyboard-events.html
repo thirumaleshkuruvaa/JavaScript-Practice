@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keyboard Events</title>
+    <style>
+      #preview {
+        margin-top: 10px;
+        font-weight: bold;
+        color: green;
+      }
+    </style>
+  </head>
+  <body>
+    <label for="inputField">Type something:</label>
+    <input type="text" id="inputField" placeholder="Start typing..." />
+
+    <div id="preview">Typed text will appear here...</div>
+
+    <script>
+      const input = document.getElementById("inputField");
+      const preview = document.getElementById("preview");
+
+      //  keydown: fires as soon as key is pressed
+      input.addEventListener("keydown", (e) => {
+        console.log(`Key down: ${e.key}`);
+      });
+
+      //  keyup: fires when key is released
+      input.addEventListener("keyup", (e) => {
+        console.log(`Key up: ${e.key}`);
+
+        // Show live preview
+        preview.textContent = input.value;
+      });
+
+      // Optional: keypress (mostly deprecated)
+      input.addEventListener("keypress", (e) => {
+        console.log(`Key pressed: ${e.key}`);
+      });
+    </script>
+  </body>
+</html>

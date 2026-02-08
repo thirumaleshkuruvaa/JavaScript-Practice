@@ -1,0 +1,5 @@
+node_modules/
+build/
+dist/
+*.mp4
+public/videos/

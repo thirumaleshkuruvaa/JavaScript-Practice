@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HDFC APP Installation</title>
+
+    <script>
+      // -----------------------------------------------------
+      // INHERITANCE Version-1
+      // -----------------------------------------------------
+      class HDFC_Version1 {
+        Personal = "Personal Banking Services";
+        NRI = "NRI Services";
+
+        print() {
+          document.write(`${this.Personal} <br> ${this.NRI} <br>`);
+        }
+      }
+
+      // -----------------------------------------------------
+      // INHERITANCE Version-2 (extends Version1)
+      // -----------------------------------------------------
+      class HDFC_Version2 extends HDFC_Version1 {
+        Loans = "Personal And Housing Loans";
+
+        print() {
+          super.print();
+          document.write(`${this.Loans} <br>`);
+        }
+      }
+
+      // -----------------------------------------------------
+      // INHERITANCE Version-3 (extends Version2)
+      // -----------------------------------------------------
+      class HDFC_Version3 extends HDFC_Version2 {
+        AGRI = "Govt Bank Schemes";
+
+        print() {
+          super.print();
+          document.write(`${this.AGRI} <br>`);
+        }
+      }
+
+      // -----------------------------------------------------
+      // AGGREGATION Example (COMPOSITION)
+      // Here main HDFCApp class contains "version object"
+      // This is NOT inheritance — one object contains another object
+      // -----------------------------------------------------
+      class HDFC_App {
+        constructor(versionObj) {
+          this.versionObj = versionObj; // <-- Aggregation
+        }
+
+        install() {
+          document.write("<h2>App Installed Successfully</h2>");
+          this.versionObj.print(); // print selected version features
+        }
+      }
+
+      // -----------------------------------------------------
+      // UI Install Function
+      // -----------------------------------------------------
+      function InstallClick() {
+        var version = document.querySelector("select").value;
+        let versionObj;
+
+        switch (version) {
+          case "ver1":
+            versionObj = new HDFC_Version1();
+            break;
+
+          case "ver2":
+            versionObj = new HDFC_Version2();
+            break;
+
+          case "ver3":
+            versionObj = new HDFC_Version3();
+            break;
+
+          default:
+            document.write("Please select a valid Version");
+            return;
+        }
+
+        // Aggregation: pass version object into HDFC_App
+        let app = new HDFC_App(versionObj);
+        app.install();
+      }
+    </script>
+  </head>
+  <body>
+    <fieldset>
+      <legend>Install HDFC Bank APP</legend>
+
+      <select>
+        <option value="-1">-- Select Version --</option>
+        <option value="ver1">HDFC Version-1 [2021]</option>
+        <option value="ver2">HDFC Version-2 [2022]</option>
+        <option value="ver3">HDFC Version-3 [2023]</option>
+      </select>
+
+      <button onclick="InstallClick()">Install</button>
+    </fieldset>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Home Page</title>
+
+    <script>
+      // Function runs when user clicks Submit button
+      function Submit() {
+        // Reading the value from input box
+        let name = document.getElementById("username").value;
+
+        // Storing user name in browser localStorage (permanent storage)
+        localStorage.setItem("uname", name);
+
+        // Redirecting to another page
+        location.href = "welcome.html";
+      }
+    </script>
+  </head>
+
+  <body>
+    <h2>Home Page</h2>
+
+    <form>
+      User Name:
+
+      <!-- Input box to enter user name -->
+      <input type="text" id="username" name="UserName" />
+
+      <!-- On clicking this button, Submit() function will execute -->
+      <button onclick="Submit(event)">Submit</button>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      class Employee {
+        constructor(id, name) {
+          this.id = id;
+          this.name = name;
+        }
+        detail() {
+          document.write(`${this.id}  ${this.name} <br>`);
+        }
+      }
+      let e1 = new Employee(1, "thiru");
+      let e2 = new Employee(2, "bhaskar");
+
+      e1.detail();
+      e2.detail();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Login</title>
+
+    <!-- React and Babel CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+
+  <body>
+    <noscript>Please enable JavaScript.</noscript>
+
+    <div id="root"></div>
+
+    <!-- All JSX should be inside type="text/babel" -->
+    <script type="text/babel">
+      function Login() {
+        return (
+          <div>
+            <h2>User Login</h2>
+            <dl>
+              <dt>User Name</dt>
+              <dd>
+                <input type="text" />
+              </dd>
+
+              <dt>Password</dt>
+              <dd>
+                <input type="password" />
+              </dd>
+            </dl>
+
+            <button>Login</button>
+          </div>
+        );
+      }
+
+      function MainComponent() {
+        return (
+          <div>
+            <h2>Netflix Home</h2>
+            <Login />
+            <hr></hr>
+            <Login />
+          </div>
+        );
+      }
+
+      // React 18 render
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<MainComponent />);
+    </script>
+  </body>
+</html>

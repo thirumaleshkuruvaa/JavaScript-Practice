@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Show Image on Double-Click or Right-Click</title>
+  </head>
+  <body>
+    <button id="myBtn">Click Me</button>
+    <button id="removeBtn">Remove Events</button>
+
+    <script>
+      const btn = document.getElementById("myBtn");
+
+      // Function to show image
+      function showImage() {
+        var img = document.createElement("img");
+        img.src = "../public/images/iphone.jpg";
+        img.style.marginTop = "20px";
+        document.body.appendChild(img);
+      }
+
+      // Double-click event
+      btn.addEventListener("dblclick", showImage);
+
+      // Right-click event
+      function rightClick(e) {
+        e.preventDefault(); // optional (to stop context menu)
+        showImage();
+      }
+
+      btn.addEventListener("contextmenu", rightClick);
+
+      // REMOVE EVENTS
+      document.getElementById("removeBtn").addEventListener("click", () => {
+        btn.removeEventListener("dblclick", showImage);
+        btn.removeEventListener("contextmenu", rightClick);
+        alert("Both events removed!");
+      });
+    </script>
+  </body>
+</html>

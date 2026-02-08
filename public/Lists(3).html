@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lists</title>
+    <style>
+      h2 {
+        color: red;
+      }
+
+      p::first-letter {
+        font-size: 55px;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      dt {
+        font-weight: bold;
+        background-color: white;
+        padding: 5px;
+        color: green;
+        position: sticky;
+        margin-bottom: 5px;
+      }
+      dl {
+        display: grid;
+        grid-gap: 5px;
+        grid-template-columns: 6fr 6fr;
+      }
+      dd {
+        background-color: lightgray;
+        margin-bottom: 2px;
+        padding: 5px;
+      }
+      ol {
+        border: 1px solid gray;
+        width: 100px;
+        height: 70px;
+        overflow-x: scroll;
+        list-style-type: none;
+      }
+
+      ul {
+        border: 10px solid gray;
+        width: 100px;
+        height: 60px;
+        overflow-x: scroll;
+        list-style-type: none;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Heyyyy Kuruva Thirumaleshh</p>
+
+    <h2>Unordered List</h2>
+    <ul type="circle">
+      <li>Banana</li>
+      <li>Mango</li>
+      <li>PineApple</li>
+    </ul>
+
+    <h2>Ordered Lists</h2>
+    <ol type="1" start="51" reversed>
+      <li>Mango</li>
+      <li>Mango</li>
+      <li>PineApple</li>
+    </ol>
+
+    <h2>Decription Lists</h2>
+    <dl>
+      <dt>HTML</dt>
+      <dd>It is a Markup Language</dd>
+      <dt>CSS</dt>
+      <dd>It is Stylish Language</dd>
+      <dt>JavaScpript</dt>
+      <dd>It is Script Language</dd>
+      <dt>React</dt>
+      <dd>It is one of the most popular framework</dd>
+    </dl>
+
+    <h2>nested Ordered Lists</h2>
+
+    <ol type="I">
+      <li>
+        Fruits
+        <ol type="a">
+          <li>Apple</li>
+          <li>Banana</li>
+          <li>Orange</li>
+        </ol>
+      </li>
+      <li>
+        Vegetables
+        <ol type="a">
+          <li>Carrot</li>
+          <li>Potato</li>
+          <li>Tomato</li>
+        </ol>
+      </li>
+      <li>
+        Dairy
+        <ol type="a">
+          <li>Milk</li>
+          <li>Cheese</li>
+          <li>Butter</li>
+        </ol>
+      </li>
+    </ol>
+
+    <h2>nested Ordered Lists</h2>
+    <ol type="I">
+      <li>
+        Names
+        <ul type="square">
+          <li>Thirumaleshh</li>
+          <li>Bhaskar</li>
+          <li>Abhii</li>
+          <li>MegaRajuu</li>
+        </ul>
+      </li>
+      <li>
+        Mobiles
+        <ul type="square">
+          <li>Moto</li>
+          <li>Realme</li>
+          <li>Redmi</li>
+          <li>Samsung</li>
+        </ul>
+      </li>
+    </ol>
+  </body>
+</html>

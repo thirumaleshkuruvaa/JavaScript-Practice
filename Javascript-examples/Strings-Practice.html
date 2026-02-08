@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Methods</title>
+    <script>
+        
+    var word="Kuruva Thirumalesh";
+document.write(word.charAt(0) + "<br>");
+document.writeln(word.charCodeAt("W") + "<br>");
+document.write(word.concat(" Welcome to Javascript") + "<br>");
+document.write(word.length + "<br>" );
+document.write(word.startsWith("K") + "<br>");
+document.write(word.endsWith("K") + "<br>");
+document.write(word.indexOf("u") + "<br>");
+document.write(word.indexOf("u",3) + "<br>");
+document.write(word.indexOf("J") + "<br>");
+document.write(word.lastIndexOf("u") + "<br>");
+document.write(word.repeat(2) + "<br>");
+document.write(word.replace("Thirumalesh","Ramu") + "<br>");
+document.write(word.replaceAll("u","U" )+  "<br>");
+document.write(word.padStart("21","Heyy") + "<br>");
+document.write(word.padEnd("21","bye") + "<br>");
+document.write(word.includes("Thiru") + "<br>");
+document.write(word.includes("thi") + "<br>");
+document.write("  Thirumalesh       Kuruvaa  ".trim() + "<br>");
+document.write(word.split("") + "<br>");
+document.write(word.toUpperCase() + "<br>");
+/*
+String: "Thirumalesh"
+
+Characters:
+|  T | h | i | r | u | m | a | l | e | s | h  |
+
+Positive Indexes (left → right):
+|  0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+
+Negative Indexes (right → left):
+| -11 | -10 | -9 | -8 | -7 | -6 | -5 | -4 | -3 | -2 | -1 |
+*/
+
+
+document.write("Thirumalesh".slice(6,9) + "<br>");
+document.write("Thirumalesh".slice(-8,-5) + "<br>");
+document.write("Thirumalesh".substr(2,8).strike() + "<br>");
+document.write("Dhanunjaya".substring(5,0).fontsize("25px").italics().bold().fontcolor("yellow") + "<br>");
+document.write("Thirumalesh".substring(2,0).sub() +"i" +  "<br>");
+document.write("Thiru\tMalesh\nKuruva" + "<br>");
+document.write("C:\\Users\\Thiru" + "<br>");
+document.write("Thiru\nMalesh" + "<br>");
+
+document.write("\u{1F600}" + "<br>"); 
+document.write("Hello Thiru " + "\u{1F60A}" + "<br>");
+
+
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <script>
+      // ----------------------------------------
+      // Example 1: Mutable Object
+      // ----------------------------------------
+      var product = {
+        Name: "Iphone",
+        price: 750000,
+      };
+
+      // Updating object properties (mutable)
+      product.Name = "samsung";
+      product.price = 124000;
+
+      // Display updated values
+      document.write(
+        `Name: ${product.Name} <br> Price: ${product.price} <br><hr>`
+      );
+
+      // ----------------------------------------
+      // Example 2: Object with methods
+      // ----------------------------------------
+      var products = {
+        Name: "",
+        Price: "",
+        Quantity: "",
+
+        // "this" refers to current object
+        Total: function () {
+          return this.Quantity * this.Price;
+        },
+
+        // Method to print object properties
+        print: function () {
+          document.write(
+            `Name: ${this.Name} <br>` +
+              `Price: ${this.Price} <br>` +
+              `Quantity: ${this.Quantity} <br>` +
+              `Total: ${this.Total()} <br><hr>`
+          );
+        },
+      };
+
+      // User input example (disabled for now)
+      products.Name = prompt("Enter product name:");
+      products.Price = parseFloat(prompt("Enter product price:"));
+      products.Quantity = parseInt(prompt("Enter product quantity:"));
+      products.print();
+
+      // Display only keys of 'products' object
+      document.write(Object.keys(products));
+
+      // ----------------------------------------
+      // Example 3: Object iteration & Object methods
+      // ----------------------------------------
+      var data = {
+        name: "thiruu",
+        age: 21,
+        city: "Kurnool",
+        country: "India",
+        Gender: "Male",
+      };
+
+      // Object.keys() → array of keys
+      document.write(JSON.stringify(Object.keys(data)) + "<br>");
+
+      // Object.values() → array of values
+      document.write(JSON.stringify(Object.values(data)) + "<br>");
+
+      // Object.entries() → array of [key, value] pairs
+      document.write(JSON.stringify(Object.entries(data)) + "<br>");
+
+      document.write("<hr>");
+
+      // Prints keys in console
+      console.log(Object.keys(data));
+
+      // Loop through keys using for...in
+      for (var keys in data) {
+        document.write(`${keys} <br>`);
+      }
+
+      document.write("<hr>");
+
+      // Keys and values in loop
+      for (var keys in data) {
+        document.write(`${keys} : ${data[keys]} <br>`);
+      }
+
+      document.write("<hr>");
+
+      // typeof a single value
+      document.write(`typeof data.age : ${typeof data.age} <br>`);
+
+      // typeof each property value
+      for (var key in data) {
+        document.write(`typeof data : ${key} (${typeof data[key]}) <br>`);
+      }
+
+      // Count number of keys inside object
+      document.writeln(
+        `Total Number Of Keys : ${Object.keys(data).length} <br>`
+      );
+
+      // Check if object has a key
+      document.write(`Is data has age key : ${"age" in data} <br>`);
+
+      document.write(`<hr>`);
+
+      // Delete a key from object
+      document.write(delete data.age + "<br>");
+
+      // After delete, value becomes undefined
+      document.write(data.age);
+    </script>
+  </head>
+  <body></body>
+</html>

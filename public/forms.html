@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms</title>
+   <style>
+    form{
+        width: 50%;
+        height:200px;
+        margin: auto;
+        border: 1px solid black;
+        margin-bottom: 40px; /* 👈 added space below each form */
+    }
+</style>
+
+</head>
+<body>
+    
+    <form>
+        
+         <h1>Google</h1>
+         <input type="text" name="searchTerm" size="20" list="terms">
+         <datalist id="terms">
+            <option>Javacript</option>
+            <option>Java</option>
+            <option>Python</option>
+            <option>HTML</option>
+         </datalist>
+<p>
+
+ <button>Search</button>
+
+</p>
+    
+    </form>
+    
+    
+    <form style="margin-top: 40px;">
+        
+     <h3>Register user</h3>
+     <dl>
+        <dt>Username</dt>
+        <dd>
+            <input type="text" required minlength="10" maxlength="10" placeholder="name max 10 char ">
+            <button type="button">Search</button>
+        </dd>
+
+        <dt>Age</dt>
+        <dd><input type="text" placeholder="Age must be above 18"></dd>
+
+        <dt>Address</dt>
+        <dd><input type="text" placeholder="Address must be valid" autofocus></dd>
+
+        <dt>Phone</dt>
+        <dd><input type="text" placeholder="phone number must be valid"></dd>
+
+        <dt>OTP</dt>
+        <dd><input type="text" name="OTP" size="20"></dd>
+     </dl>
+
+     <button type="submit">Submit</button>
+</form>
+
+    
+</body>
+</html>

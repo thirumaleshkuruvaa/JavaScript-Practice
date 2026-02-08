@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopper</title>
+
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+
+    <script>
+        // -------------------------------
+        // LOAD CATEGORIES
+        // -------------------------------
+        function loadCategories(){
+            fetch("https://fakestoreapi.com/products/categories")
+            .then(response => response.json())
+            .then(function(categories){
+
+                categories.unshift("all");
+
+                categories.map(function(category){
+                    var option = document.createElement("option");
+                    option.innerHTML = category.toUpperCase();
+                    option.value = category;
+                    document.getElementById("lstCategories").appendChild(option);
+                });
+            });
+        }
+
+        // -------------------------------
+        // LOAD PRODUCTS
+        // -------------------------------
+        var url = "https://fakestoreapi.com/products";
+
+        function LoadProducts(url){
+            document.querySelector("main").innerHTML = "";  
+
+            fetch(url)
+            .then(response => response.json())
+            .then(function(products){
+                products.map(function(product){
+                    var div = document.createElement("div");
+                    div.className = "card p-2 m-2";
+                    div.style.width = "200px";
+
+                    div.innerHTML = `
+                        <img src="${product.image}" height="140" class="card-img-top">
+                        
+                        <div class="card-header" style="height:140px;">
+                            <div>${product.title}</div>
+                        </div>
+
+                        <div class="card-body">
+                            <dl>
+                                <dt>Price:</dt>
+                                <dd>$${product.price}</dd>
+
+                                <dt>Rating:</dt>
+                                <dd>${product.rating.rate} ⭐ (${product.rating.count} reviews)</dd>
+                            </dl>
+                        </div>
+
+                        <div class="card-footer">
+                            <button onclick="AddClick(${product.id})" class="btn btn-danger w-100">
+                                <span class="bi bi-cart4"></span> Add to Cart
+                            </button>
+                        </div>
+                    `;
+
+                    document.querySelector("main").appendChild(div);
+                });
+            });
+        }
+
+        // -------------------------------
+        // CATEGORY CHANGE
+        // -------------------------------
+        function categoriesChanged(){
+            var category = document.getElementById("lstCategories").value;
+
+            if(category === "all"){
+                LoadProducts(url);
+            }
+            else{
+                LoadProducts(`https://fakestoreapi.com/products/category/${category}`);
+            }
+        }
+
+        // -------------------------------
+        // CART LOGIC
+        // -------------------------------
+        var cartItems = [];
+        var cartCount = 0;
+
+        function getCartCount(){
+            cartCount = cartItems.length;
+            document.getElementById("lblCount").innerHTML = cartCount;
+        }
+
+        function AddClick(productId){
+            fetch(`https://fakestoreapi.com/products/${productId}`)
+            .then(response => response.json())
+            .then(function(product){
+                cartItems.push(product);
+                getCartCount();
+                displayCart();
+                alert(`${product.title} added to cart successfully!`);
+            });
+        }
+
+        function displayCart(){
+            var tbody = document.getElementById("cartItems");
+            tbody.innerHTML = "";
+
+            cartItems.map(function(item){
+                var tr = document.createElement("tr");
+
+                tr.innerHTML = `
+                    <td>${item.title}</td>
+                    <td><img src="${item.image}" width="50" height="50"></td>
+                    <td>$${item.price}</td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+        function showCart(){
+            cartItems.map(function(item){
+                var tr = document.createElement("tr");
+                var tdTitle=document.createElement("td");
+                var tdImage=document.createElement("td");
+                var tdPrice=document.createElement("td");
+
+                tdTitle.innerHTML=item.title;
+                tdPrice.innerHTML=`$${item.price}`;
+                tdImage.innerHTML=`<img src="${item.image}" width="50" height="50">`;
+                tr.appendChild(tdTitle);
+                tr.appendChild(tdImage);
+                tr.appendChild(tdPrice);
+                document.getElementById("cartItems").appendChild(tr);
+            });
+        }
+
+        // -------------------------------
+        // ON PAGE LOAD
+        // -------------------------------
+        function bodyload(){
+            loadCategories();
+            LoadProducts(url);
+            getCartCount();
+        }
+    </script>
+</head>
+
+<body class="container-fluid" onload="bodyload()">
+
+    <!-- HEADER -->
+    <header class="p-2 d-flex justify-content-between bg-dark text-white">
+      <div class="h3">Shopper</div>
+
+      <div>
+        <span class="me-3"><a>Home</a></span>
+        <span class="me-3"><a>Electronics</a></span>
+        <span class="me-3"><a>Clothes</a></span>
+        <span class="me-3"><a>Men's Clothes</a></span>
+        <span class="me-3"><a>Login</a></span>
+      </div>
+
+      <div>
+        <span class="bi bi-search me-3"></span>
+        <span class="bi bi-heart me-3"></span>
+
+        <button  onclick = "showCart()" class="btn position-relative btn-light" data-bs-target="#cart" data-bs-toggle="modal">
+            <span class="bi bi-cart3"></span> Your Cart
+            <span class="badge position-absolute top-0 end-0 bg-danger rounded-circle" id="lblCount">0</span>
+        </button>
+
+        <!-- CART MODAL -->
+        <div class="modal fade" id="cart">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Your Cart</h5>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartItems"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- BODY SECTION -->
+    <section class="row mt-3">
+        <nav class="col-2">
+            <label class="form-label fw-bold">Select Category</label>
+            <div>
+                <select class="form-select" id="lstCategories" onchange="categoriesChanged()"></select>
+            </div>
+        </nav>
+
+        <main class="col-10 d-flex flex-wrap overflow-auto" style="height: 500px;"></main>
+    </section>
+
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.js"></script>
+</body>
+</html>

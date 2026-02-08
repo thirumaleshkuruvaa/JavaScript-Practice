@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Username Validation</title>
+  <style>
+    input:valid {
+      border: 2px solid green;
+      background-color: #e6ffe6;
+    }
+    input:invalid {
+      border: 2px solid red;
+      background-color: #ffe6e6;
+    }
+  </style>
+</head>
+<body>
+  <form>
+    <label>Username:</label>
+    <input type="text" name="username" 
+           pattern="(?=.*[A-Z])[A-Za-z0-9]{4,15}" 
+           title="Username must be 4-15 characters, alphanumeric, and contain at least one uppercase letter"
+           required>
+    <input type="submit">
+  </form>
+</body>
+</html>

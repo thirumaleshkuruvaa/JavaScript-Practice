@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      #marque {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      marquee {
+        padding: 100px;
+      }
+      img:hover {
+        width: 200px;
+        height: 200px;
+        box-shadow: 4px 4px 2px red;
+        transition: 2s;
+        margin: 50px;
+      }
+
+      /* FLAG STYLE */
+      #flag {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        font-size: 40px;
+        pointer-events: none; /* mouse will not block events */
+      }
+    </style>
+
+    <script>
+      // Insert Button Click
+      function InsertClick(obj, e, product) {
+        document.getElementById("output").innerHTML = `
+            <h3>Button Details</h3>
+            ButtonId: ${obj.id} <br>
+            ButtonValue: ${obj.value} <br>
+            ButtonClass: ${obj.className} <br>
+            X position: ${e.clientX} <br>
+            Target Tag: ${e.target.tagName} <br>
+            Ctrl Key: ${e.ctrlKey} <br>
+            Name: ${product.Name} <br>
+            Price: ${product.Price} <br>
+        `;
+      }
+
+      // Create Update Button
+      function bodyload() {
+        var button = document.createElement("button");
+        button.innerHTML = "Update";
+
+        button.addEventListener("click", () => {
+          document.getElementById("output").innerHTML = "Record Updated!";
+        });
+
+        document.getElementById("container").appendChild(button);
+      }
+
+      // AD Change functions
+      function DisplayAd2() {
+        document.getElementById("pic").src = "../public/images/amazon-4.png";
+      }
+
+      function DisplayAd1() {
+        document.getElementById("pic").src = "../public/images/a1.jpg";
+      }
+
+      // FLAG ANIMATION
+      function Animate(event) {
+        var flag = document.getElementById("flag");
+
+        flag.style.top = event.clientY + "px";
+        flag.style.left = event.clientX + "px";
+      }
+    </script>
+  </head>
+
+  <body onmousemove="Animate(event)" onload="bodyload()">
+    <!-- Flag following mouse -->
+    <img
+      src="../public/images/flag.gif"
+      id="flag"
+      width="50"
+      height="50"
+      alt="Flag"
+    />
+
+    <div id="container"></div>
+
+    <button
+      onclick="InsertClick(this, event, {Name:'Tv', Price:23679.90})"
+      class="btn btn-primary"
+      id="btnInsert"
+      value="Insert"
+    >
+      Insert
+    </button>
+
+    <div
+      id="output"
+      style="margin-top: 20px; padding: 10px; font-size: 18px"
+    ></div>
+
+    <marquee
+      id="marque"
+      scrollamount="20"
+      onmouseover="this.stop()"
+      onmouseout="this.start()"
+    >
+      <img src="../public/images/a1.jpg" width="100" height="100" />
+      <img src="../public/images/a2.jpg" width="100" height="100" />
+      <img src="../public/images/a3_.jpg" width="100" height="100" />
+      <img src="../public/images/a4.jpg" width="100" height="100" />
+
+      <img
+        onmousedown="DisplayAd2()"
+        onmouseup="DisplayAd1()"
+        src="../public/images/a1.jpg"
+        id="pic"
+        width="100"
+        height="100"
+      />
+
+      <p>Hold Mouse button</p>
+    </marquee>
+  </body>
+</html>

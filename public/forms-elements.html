@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <style>
+        .rating{
+            display: grid;
+            grid-template-columns: 2fr 10fr;
+        }
+        .rate{
+            font-size: 50px;
+        }
+        ul{
+            list-style: none;
+            font-size: 30px;
+        }
+        meter{
+            width: 150px;
+            height: 20px;
+        }
+        progress{
+            height: 20px;
+            width: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h3>Dropdown in HTML</h3>
+    <form>
+      <dl>
+        <dt> Select Gender</dt>
+        <dd>
+            <select name="gender">
+                <option>Choose Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+        </dd>
+        <dt>Select Product</dt>
+        <dd>
+            
+            <select>
+                <option>Choose a Product</option>
+                <optgroup label="Fruits">
+                    <option>Apple</option>
+                    <option>Orange</option>
+                    <option>Mango</option>
+                </optgroup>
+                <optgroup label="Electronics">
+                    <option selected>Mobile</option>
+                    <option >Fridge</option>
+                    <option disabled>Fan</option>
+                    <option value="lap">Laptop</option>
+                </optgroup>
+            </select>
+        </dd>
+    </dl>
+
+    
+    <h3>Select City</h3>
+    <select size="4" multiple name="City" >
+        <option>Delhi</option>
+        <option>Mumbai</option>
+        <option>Chennai</option>
+        <option>Hyderabad</option>
+    </select>
+<dl>
+    <h3>Text Area</h3>
+    <dt>Your comments</dt>
+        <dt ><textarea rows="4" cols="40"></textarea></dt>
+        <dt>Termsof Sevice</dt>
+        <dd><textarea rows="4" cols="40" readonly>
+it allows the user one or multiple options from a group of choices
+a dropdown is transformed into list by using following attribute
+it allows the user one or multiple options from a group of choices
+a dropdown is transformed into list by using following attribute
+it allows the user one or multiple options from a group of choices
+a dropdown is transformed into list by using following attribute
+        </textarea></dd>
+          <button>Submit</button>
+        
+        <h3>Meter</h3>
+<div class="rating">
+    <div>
+     <span class="rate">4.6 <span class="bi bi-star-fill"></span></span>
+    <di>5000 ratings & 1000 reviews</di>
+    </div>
+    
+    <div>
+        <ul>
+            <li>
+                <span>5 <span class="bi bi-star-fill"></span></span>
+                <meter min="1" max="5" value="5" > </meter>
+                <span>4500</span>
+            </li>
+             <li>
+                <span>4 <span class="bi bi-star-fill"></span></span>
+                <meter min="1" max="100" low="60" high="80" value="100" > </meter>
+                <span>4600</span>
+            </li>
+
+             <li>
+                <span>4 <span class="bi bi-star-fill"></span></span>
+                <meter min="1" max="100" value="60"  low="80" high="80"> </meter>
+                <span>4600</span>
+            </li>
+            
+             <li>
+                <span>1 <span class="bi bi-star-fill"></span></span>
+                <meter min="2" max="5" value="5" low="2" high="4" > </meter>
+                <span>5600</span>
+            </li>
+            
+        </ul>
+
+    </div>
+</div>    
+</dl>
+    <h3>Progress</h3>
+    <dl>
+        <dt>Preparing for Downloading</dt>
+        <dd>
+            <progress></progress>
+        </dd>
+        <dt>30% Download</dt>
+        <dd>
+            <progress aria-multiline="1" max="100" value="30"></progress>
+        </dd>
+        <dt>Download completed</dt>
+        <dd>
+            <progress aria-multiline="1" max="100" value="100"></progress>
+        </dd>  
+    </dl>
+
+<h2>Label</h2>
+      <h2>Register User</h2>
+      <div>
+        <label>User name</label>
+        <div>
+        <input type="text" name="UserName" placeholder="Enter User Name">
+      </div>
+      </div>
+      
+      <div>
+        <label for="Email">Email</label>
+        <div>
+        <input type="Email" name="Email" placeholder="Enter Email">
+      </div>
+        </div>
+
+      <div>
+        
+      <label for=" Password">Password</label>
+      <div>
+        <input type="Password" name="Password" placeholder="Enter Password">
+      </div>
+      </div>
+
+    <div>
+
+        <button type="submit"><span class="bi bi-person"></span>Login</button>
+       <button type="reset"><span class="bi bi-x-lg"></span> Cancel</button>
+    </div>
+    
+    </form>
+    
+</body>
+</html>

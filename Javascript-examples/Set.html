@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //set: collection of unique elements
+      //set is a case-sensitive
+      //array: collection of elements
+      let languages = new Set();
+
+      languages.add("Java");
+      languages.add("JavaScript");
+      languages.add("Python");
+      languages.add("Java"); // duplicate ignored
+
+      console.log(languages); // Set(3) {"Java", "JavaScript", "Python"}
+      console.log(languages.has("JavaScript")); // true
+      console.log(languages.size); // 3
+
+      languages.delete("Python");
+
+      // delete the entire set
+      // languages.clear();
+
+      console.log(languages); // Set(2) {"Java", "JavaScript"}
+    </script>
+  </body>
+</html>

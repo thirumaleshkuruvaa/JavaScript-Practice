@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form
+      onsubmit="alert(` Form will submit data to server`)"
+      onreset="alert(`Form will be reset`)"
+    >
+      User Name: <input type="text" name="UserName" />
+      <button type="submit">Submit</button>
+      <button type="reset">Cancel</button>
+
+      <button id="btn">Click</button>
+
+      <script>
+        document.getElementById("btn").addEventListener("click", function () {
+          alert("Button Clicked!");
+        });
+      </script>
+    </form>
+  </body>
+</html>

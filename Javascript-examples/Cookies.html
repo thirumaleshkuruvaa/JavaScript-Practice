@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cookie Example</title>
+  </head>
+  <body>
+    <h2>Cookie Example (1 Minute Expiry)</h2>
+
+    <input type="text" id="username" placeholder="Enter username" />
+    <br /><br />
+    <button onclick="saveCookie()">Save Cookie</button>
+    <button onclick="getCookie()">Retrieve Cookie</button>
+    <button onclick="removeCookie()">Remove Cookie</button>
+
+    <script>
+      // Save cookie for 1 minute
+      function saveCookie() {
+        const user = document.getElementById("username").value;
+        if (user) {
+          document.cookie =
+            "username=" + encodeURIComponent(user) + "; path=/; max-age=60";
+          alert("Cookie Saved!");
+        } else {
+          alert("Enter a username first!");
+        }
+      }
+
+      // Retrieve cookie
+      function getCookie() {
+        const cookie = document.cookie
+          .split("; ")
+          .find((row) => row.startsWith("username="));
+        if (cookie) {
+          const value = cookie.split("=")[1];
+          alert("Username: " + decodeURIComponent(value));
+        } else {
+          alert("No cookie found!");
+        }
+      }
+
+      // Remove cookie
+      function removeCookie() {
+        document.cookie = "username=; path=/; max-age=0";
+        alert("Cookie Removed!");
+      }
+    </script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+  <body>
+    <script>
+      // Set cookie
+      document.cookie = "username=Thiru; path=/; max-age= 60";
+
+      // Get cookie
+      let username = document.cookie
+        .split("; ")
+        .find((row) => row.startsWith("username="))
+        .split("=")[1];
+      alert("Username: " + username);
+
+      // Delete cookie
+      document.cookie = "username=; path=/; max-age=0";
+    </script>
+  </body>
+</html>
